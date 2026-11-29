@@ -1,0 +1,570 @@
+/*
+ * Public Ouvidoria landing page only.
+ * Uses the portal's existing semantic theme tokens; intake and consultation
+ * continue to use styles.css without inheriting these layout rules.
+ */
+.hl-home {
+  --home-ink: hsl(var(--foreground));
+  --home-muted: hsl(var(--muted-foreground));
+  --home-primary: hsl(var(--primary));
+  --home-primary-foreground: hsl(var(--primary-foreground));
+  --home-line: hsl(var(--border));
+  --home-surface: hsl(var(--card));
+  --home-soft: hsl(var(--muted));
+  min-height: 68vh;
+  padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+  color: var(--home-ink);
+  background:
+    radial-gradient(ellipse at 88% 0%, hsl(var(--primary) / .08), transparent 33rem),
+    hsl(var(--background));
+  font-family: inherit;
+}
+
+.hl-home .hl-wrap {
+  width: min(100%, 1120px);
+}
+
+.hl-home .hl-kicker {
+  margin: 0;
+  color: var(--home-primary);
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hl-home .hl-title {
+  max-width: 720px;
+  margin: .9rem 0 1.1rem;
+  color: var(--home-ink);
+  font-size: clamp(2.25rem, 6vw, 4.55rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.03;
+}
+
+.hl-home .hl-lead {
+  max-width: 590px;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.hl-home .hl-home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(250px, .72fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding: clamp(2rem, 6vw, 4.8rem) 0 clamp(2.5rem, 6vw, 4.2rem);
+}
+
+.hl-home .hl-home-hero::after {
+  position: absolute;
+  top: 1rem;
+  right: 23%;
+  width: clamp(100px, 15vw, 190px);
+  height: clamp(100px, 15vw, 190px);
+  border: 1px solid hsl(var(--primary) / .13);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 14px hsl(var(--background)), inset 0 0 0 15px hsl(var(--primary) / .12);
+  content: "";
+  pointer-events: none;
+}
+
+.hl-home .hl-home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hl-home .hl-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: 1.7rem;
+}
+
+.hl-home .hl-home-promise {
+  align-self: center;
+  padding: clamp(1.25rem, 2.8vw, 1.8rem);
+  border: 1px solid var(--home-line);
+  border-top: 3px solid var(--home-primary);
+  border-radius: var(--radius);
+  background: var(--home-surface);
+  box-shadow: 0 12px 32px hsl(var(--foreground) / .07);
+}
+
+.hl-home .hl-home-promise-icon,
+.hl-home .hl-service-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid hsl(var(--primary) / .18);
+  border-radius: calc(var(--radius) - 3px);
+  background: hsl(var(--primary) / .08);
+  color: var(--home-primary);
+}
+
+.hl-home .hl-home-promise .hl-kicker {
+  margin: 1.05rem 0 .45rem;
+}
+
+.hl-home .hl-home-promise h2 {
+  margin: 0 0 .6rem;
+  color: var(--home-ink);
+  font-size: 1.27rem;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+
+.hl-home .hl-home-promise > p:not(.hl-kicker) {
+  margin: 0;
+  color: var(--home-muted);
+  line-height: 1.65;
+}
+
+.hl-home .hl-home-promise-note {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--home-line);
+  color: var(--home-primary);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.hl-home .hl-home-section {
+  margin: clamp(2.5rem, 6vw, 4.4rem) 0;
+}
+
+.hl-home .hl-section-heading {
+  max-width: 700px;
+  margin-bottom: 1.5rem;
+}
+
+.hl-home .hl-section-heading .hl-kicker {
+  margin-bottom: .5rem;
+}
+
+.hl-home .hl-section-heading h2 {
+  margin: 0 0 .55rem;
+  color: var(--home-ink);
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.hl-home .hl-section-heading > p:last-child {
+  margin: 0;
+  color: var(--home-muted);
+  line-height: 1.65;
+}
+
+.hl-home .hl-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.6rem 0 2.5rem;
+}
+
+.hl-home .hl-service {
+  display: flex;
+  min-width: 0;
+  min-height: 340px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+  border: 1px solid var(--home-line);
+  border-radius: var(--radius);
+  background: var(--home-surface);
+  box-shadow: 0 8px 24px hsl(var(--foreground) / .045);
+  color: var(--home-ink);
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.hl-home .hl-service:hover {
+  transform: translateY(-3px);
+  border-color: hsl(var(--primary) / .55);
+  box-shadow: 0 14px 30px hsl(var(--foreground) / .09);
+}
+
+.hl-home .hl-service-topline {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .8rem;
+}
+
+.hl-home .hl-service .hl-index {
+  color: var(--home-muted);
+  font: 700 .73rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .09em;
+}
+
+.hl-home .hl-service h3 {
+  margin: 1.15rem 0 .5rem;
+  color: var(--home-ink);
+  font-size: clamp(1.22rem, 2.4vw, 1.5rem);
+  letter-spacing: -.03em;
+  line-height: 1.25;
+}
+
+.hl-home .hl-service > p {
+  max-width: 480px;
+  margin: 0 0 1rem;
+  color: var(--home-muted);
+  line-height: 1.65;
+}
+
+.hl-home .hl-service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  padding: .38rem .68rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .77rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hl-home .hl-service-status.is-open {
+  border-color: hsl(145 32% 77%);
+  background: hsl(145 38% 95%);
+  color: hsl(145 46% 26%);
+}
+
+.hl-home .hl-service-status.is-closed {
+  border-color: hsl(21 45% 79%);
+  background: hsl(24 60% 96%);
+  color: hsl(15 43% 34%);
+}
+
+.hl-home .hl-service-status.is-checking {
+  border-color: var(--home-line);
+  background: var(--home-soft);
+  color: var(--home-muted);
+}
+
+.hl-home .hl-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hl-home .hl-type-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .75rem 0 1rem;
+}
+
+.hl-home .hl-type-chip {
+  max-width: 100%;
+  padding: .28rem .58rem;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: var(--home-soft);
+  color: var(--home-ink);
+  font-size: .76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.hl-home .hl-type-chip.is-unavailable {
+  opacity: .68;
+}
+
+.hl-home .hl-routing {
+  width: 100%;
+  margin: .2rem 0 .65rem;
+}
+
+.hl-home .hl-routing-label {
+  color: var(--home-muted);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.hl-home .hl-routing .hl-type-list {
+  margin: .4rem 0 .15rem;
+}
+
+.hl-home .hl-service .hl-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--home-primary);
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.hl-home .hl-service .hl-cta svg,
+.hl-home .hl-button svg {
+  flex: 0 0 auto;
+}
+
+.hl-home .hl-cta-disabled {
+  padding-top: 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--home-muted) !important;
+  font: inherit;
+  font-size: .9rem;
+  text-align: left;
+}
+
+.hl-home .hl-how-section {
+  padding: clamp(1.25rem, 3.5vw, 2.2rem);
+  border: 1px solid var(--home-line);
+  border-radius: var(--radius);
+  background: var(--home-soft);
+}
+
+.hl-home .hl-how-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hl-home .hl-how-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+}
+
+.hl-home .hl-how-number {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid hsl(var(--primary) / .28);
+  border-radius: 50%;
+  background: var(--home-surface);
+  color: var(--home-primary);
+  font-weight: 800;
+}
+
+.hl-home .hl-how-list h3 {
+  margin: .1rem 0 .3rem;
+  color: var(--home-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.hl-home .hl-how-list p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: .91rem;
+  line-height: 1.6;
+}
+
+.hl-home .hl-home-guidance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 2rem 0;
+}
+
+.hl-home .hl-home-guidance article {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  padding: 1.1rem;
+  border: 1px solid var(--home-line);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--home-surface);
+  color: var(--home-primary);
+}
+
+.hl-home .hl-home-guidance article > svg {
+  flex: 0 0 auto;
+}
+
+.hl-home .hl-home-guidance h3 {
+  margin: 0 0 .35rem;
+  color: var(--home-ink);
+  font-size: .96rem;
+  line-height: 1.4;
+}
+
+.hl-home .hl-home-guidance p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: .87rem;
+  line-height: 1.55;
+}
+
+.hl-home .hl-consult-band {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid hsl(var(--primary) / .2);
+  border-radius: var(--radius);
+  background: hsl(var(--primary) / .07);
+}
+
+.hl-home .hl-consult-band h2 {
+  margin: 0 0 .3rem;
+  color: var(--home-ink);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.hl-home .hl-consult-band h2 svg {
+  margin-right: .45rem;
+  color: var(--home-primary);
+  vertical-align: -3px;
+}
+
+.hl-home .hl-consult-band p {
+  margin: 0;
+  color: var(--home-muted);
+  line-height: 1.5;
+}
+
+.hl-home .hl-home-footnote {
+  margin: 1.35rem 0 0;
+  color: var(--home-muted);
+  font-size: .87rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hl-home .hl-home-footnote a {
+  color: var(--home-primary);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.hl-home .hl-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .75rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) - 2px);
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.hl-home .hl-button-primary {
+  background: linear-gradient(110deg, #0B663C, #169E58);
+  color: var(--home-primary-foreground);
+}
+
+.hl-home .hl-button-primary:hover {
+  background: linear-gradient(110deg, #0B663C, #169E58);
+}
+
+.hl-home .hl-button-secondary {
+  border-color: var(--home-line);
+  background: var(--home-surface);
+  color: var(--home-ink);
+}
+
+.hl-home .hl-button-secondary:hover {
+  border-color: hsl(var(--primary) / .55);
+  background: var(--home-soft);
+}
+
+.hl-home .hl-button:focus-visible,
+.hl-home .hl-cta:focus-visible,
+.hl-home .hl-home-footnote a:focus-visible {
+  outline: 3px solid hsl(var(--primary) / .55);
+  outline-offset: 3px;
+}
+
+.hl-home .hl-alert {
+  margin: 1rem 0;
+}
+
+@media (max-width: 767px) {
+  .hl-home .hl-home-hero .hl-title,
+  .hl-home .hl-home-hero .hl-lead {
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .hl-home .hl-home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding-top: 2.2rem;
+  }
+
+  .hl-home .hl-home-hero::after {
+    top: .4rem;
+    right: .5rem;
+  }
+
+  .hl-home .hl-home-hero-copy {
+    max-width: 620px;
+  }
+
+  .hl-home .hl-services,
+  .hl-home .hl-how-list,
+  .hl-home .hl-home-guidance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hl-home .hl-service {
+    min-height: 0;
+  }
+
+  .hl-home .hl-how-list {
+    gap: 1.15rem;
+  }
+
+  .hl-home .hl-consult-band {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hl-home .hl-home-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hl-home .hl-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-home .hl-button,
+  .hl-home .hl-service {
+    transition: none;
+  }
+
+  .hl-home .hl-service:hover,
+  .hl-home .hl-button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,24 @@
+:root {
+  --ps-ink: #253529;
+  --ps-ink-strong: #18251f;
+  --ps-indigo: #312e81;
+  --ps-indigo-hover: #252267;
+  --ps-cream: #e4e6da;
+  --ps-line: #e5e7eb;
+  --ps-muted: #58635d;
+  --ps-focus: #f2b544;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #f8faf9;
+}
+
+.ps-home,
+.ps-home * {
+  box-sizing: border-box;
+}
+
+.ps-home a {
+  color: inherit;
+}

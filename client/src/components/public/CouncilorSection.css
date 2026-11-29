@@ -1,0 +1,223 @@
+.mesa-section, .mesa-drawer, .mesa-overlay {
+  --mesa-ink: #1b3049;
+  --mesa-blue: #24476d;
+  --mesa-blue-deep: #183653;
+  --mesa-sky: #e8f0f6;
+  --mesa-paper: #f5f7f8;
+  --mesa-line: #dce4e9;
+  --mesa-muted: #6c7b88;
+}
+.mesa-section {
+  padding-top: 24px;
+  background: var(--mesa-paper);
+  color: var(--mesa-ink);
+  font-family: Inter, sans-serif;
+  padding: 0 0 26px;
+}
+.mesa-shell { width: calc(100% - 32px); max-width: 1280px; padding: 0; margin: 0 auto; }
+.mesa-year-select { display:flex; flex-shrink:0; align-items:center; gap:9px; margin-left:auto; color:#687a89; font-size:12px; }
+.mesa-select-control { position:relative; display:flex; align-items:center; }
+.mesa-select-control select {
+  appearance:none; padding:8px 30px 8px 12px; border:1px solid #cfdae2; border-radius:7px;
+  color:var(--mesa-ink); background:#fff; font:600 12px Inter,sans-serif; cursor:pointer;
+}
+.mesa-select-control svg { position:absolute; right:9px; pointer-events:none; color:#6c7b88; }
+.mesa-heading { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:30px 0 25px; }
+.mesa-heading-copy { min-width:0; }
+.mesa-eyebrow { margin:0 0 7px; font-size:10px; color:#718291; text-transform:uppercase; letter-spacing:.12em; font-weight:700; }
+.mesa-heading h2 { margin:0; font-size:34px; line-height:1.14; letter-spacing:-.045em; color:#203a57; font-weight:750; }
+.mesa-intro { margin:9px 0 0; font-size:13px; color:#637584; }
+.mesa-section-heading { display:flex; align-items:center; gap:13px; margin:8px 0 17px; }
+.mesa-heading-rule { height:1px; flex:1; background:#d8e1e7; }
+.mesa-heading-rule--end { flex:2; }
+.mesa-section-heading h3 { margin:0; display:flex; align-items:center; gap:8px; font-size:16px; letter-spacing:-.025em; color:#213b57; white-space:nowrap; }
+.mesa-heading-icon { width:29px;height:29px; display:grid;place-items:center;border-radius:9px;background:#e3edf4;color:#355c7c; }
+.mesa-heading-note { color:#7b8995; font-size:10px; white-space:nowrap; }
+.mesa-board-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.mesa-person-card {
+  appearance:none; min-width:0; width:100%; display:flex; flex-direction:column; align-items:center;
+  padding:19px 15px 13px; border:1px solid #e2e8ec; border-radius:12px; background:#fff;
+  color:var(--mesa-ink); text-align:center; font:inherit; cursor:pointer; position:relative;
+  box-shadow:0 4px 15px rgba(28,55,78,.035); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.mesa-person-card:hover { transform:translateY(-3px); box-shadow:0 11px 23px rgba(28,55,78,.11); border-color:#c6d5e0; }
+.mesa-person-card:focus-visible,.mesa-year-select select:focus-visible,.mesa-drawer button:focus-visible { outline:3px solid #83aac7; outline-offset:3px; }
+.mesa-card-photo-wrap { position:relative; margin-bottom:13px; }
+.mesa-portrait { display:block; width:82px; height:82px; object-fit:cover; object-position:center 32%; border-radius:50%; border:4px solid #fff; box-shadow:0 0 0 1px #dce6ec,0 5px 14px rgba(34,72,104,.12); }
+.mesa-person-card--featured { padding-top:20px; }
+.mesa-person-card--featured .mesa-portrait { width:104px;height:104px; }
+.mesa-office-pill { position:absolute; bottom:-5px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#254b70; color:#fff; padding:4px 9px; border-radius:99px; font-size:9px; line-height:1; font-weight:700; box-shadow:0 3px 8px rgba(30,57,81,.17); }
+.mesa-card-name { min-height:34px; display:flex; align-items:center; justify-content:center; font-size:13px; line-height:1.28; font-weight:700; letter-spacing:-.02em; }
+.mesa-card-office { color:#738392; font-size:10px; margin-top:3px; min-height:15px; }
+.mesa-card-stats { width:100%; display:flex; justify-content:space-between; text-align:left; border-top:1px solid #edf1f3; margin-top:12px; padding-top:10px; }
+.mesa-card-stats > span { display:flex; flex-direction:column; gap:3px; }
+.mesa-card-activity { text-align:right; }
+.mesa-stat-label { text-transform:uppercase; color:#83919c; font-size:8px; letter-spacing:.08em; font-weight:650; }
+.mesa-card-stats strong { font-size:13px; color:#2c4e6a; }
+.mesa-card-hint { margin-top:11px; color:#52728d; font-size:10px; font-weight:650; display:flex; gap:4px; align-items:center; opacity:.82; }
+.mesa-other-header { display:flex; align-items:end; justify-content:space-between; margin:34px 1px 14px; }
+.mesa-other-header .mesa-eyebrow { margin-bottom:5px; }
+.mesa-other-header h3 { margin:0; font-size:20px; letter-spacing:-.035em; }
+.mesa-count { color:#71818e; font-size:11px; padding-bottom:3px; }
+.mesa-other-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:13px; }
+.mesa-other-grid .mesa-person-card { padding:16px 12px 12px; }
+.mesa-other-grid .mesa-portrait { width:96px;height:96px; }
+.mesa-other-grid .mesa-card-name { font-size:12px; min-height:31px; }
+.mesa-other-grid .mesa-card-stats { margin-top:9px; padding-top:8px; }
+.mesa-other-grid .mesa-card-hint { margin-top:9px; }
+.mesa-disclaimer { margin-left:auto; font-size:9px; color:#84919b; }
+
+.mesa-overlay { position:fixed; z-index:1000; inset:0; background:rgba(18,36,55,.4); backdrop-filter:blur(5px); display:flex; justify-content:flex-end; animation:mesa-fade-in .18s ease both; }
+.mesa-drawer { height:100%; width:min(460px,100%); display:flex; flex-direction:column; background:#fff; box-shadow:-18px 0 54px rgba(15,35,53,.19); animation:mesa-drawer-in .24s ease both; }
+.mesa-drawer-top { min-height:59px; padding:0 25px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e9eef1; }
+.mesa-drawer-kicker { display:flex; align-items:center; gap:8px; color:#718191; font-size:11px; font-weight:650; }
+.mesa-close-button { width:34px;height:34px; display:grid;place-items:center; border:0; border-radius:50%; background:#f1f4f6; color:#526778; cursor:pointer; }
+.mesa-back-button { display:flex; gap:8px; align-items:center; border:0; background:transparent; color:#355d7d; font:600 12px Inter,sans-serif; cursor:pointer; padding:8px 0; }
+.mesa-drawer-scroll { overflow-y:auto; flex:1; padding:25px 29px 24px; }
+.mesa-drawer-identity { display:flex; align-items:center; gap:17px; margin-bottom:27px; }
+.mesa-drawer-portrait { width:92px;height:92px; flex:0 0 auto; border-width:4px; }
+.mesa-drawer-role { display:inline-flex; padding:5px 9px; border-radius:5px; background:#eaf1f6; color:#315978; font-size:10px; font-weight:700; }
+.mesa-drawer-identity h2 { margin:8px 0 4px; color:#203950; font-size:22px; letter-spacing:-.04em; line-height:1.12; }
+.mesa-drawer-party { margin:0; color:#7a8995; font-size:11px; }
+.mesa-drawer-party span { padding:0 3px; color:#b0bac1; }
+.mesa-drawer-section-title,.mesa-activity-header { display:flex; align-items:end; justify-content:space-between; margin-bottom:12px; }
+.mesa-drawer-section-title h3,.mesa-activity-header h3 { margin:0; font-size:17px; letter-spacing:-.035em; color:#263f57; }
+.mesa-attendance-panel { display:grid; grid-template-columns:1fr 1px 1.14fr; align-items:center; gap:19px; border:1px solid #e2e9ed; background:#f9fbfc; padding:17px 16px; border-radius:10px; }
+.mesa-attendance-primary { display:flex; flex-direction:column; gap:6px; }
+.mesa-attendance-primary strong { font-size:39px; line-height:1; letter-spacing:-.06em; color:#2d755f; }
+.mesa-attendance-primary strong small { font-size:19px; }
+.mesa-attendance-divider { height:61px; background:#e1e8ec; }
+.mesa-attendance-counts { display:flex; flex-direction:column; gap:9px; }
+.mesa-attendance-counts span { display:flex; align-items:center; gap:7px; font-size:11px; color:#5d6d78; }
+.mesa-attendance-counts span strong { margin-left:auto; color:#28455e; font-size:12px; }
+.mesa-attendance-counts small { color:#8b98a2; font-size:9px; padding-top:1px; }
+.mesa-presence-dot,.mesa-absence-dot { width:7px;height:7px;border-radius:50%; background:#5a9a7b; }
+.mesa-absence-dot { background:#c98779; }
+.mesa-activity-header { margin:25px 0 11px; }
+.mesa-activity-total { color:#738391; font-size:10px; }
+.mesa-activity-total strong { font-size:15px; color:#294964; margin-right:3px; }
+.mesa-activity-list { border-top:1px solid #e8edf0; }
+.mesa-activity-row { display:flex; align-items:center; justify-content:space-between; min-height:42px; border-bottom:1px solid #edf1f3; font-size:11px; color:#506474; }
+.mesa-activity-name { display:flex; align-items:center; gap:9px; }
+.mesa-activity-row > strong { font-size:12px; color:#253f56; }
+.mesa-activity-icon { width:24px;height:24px; display:grid;place-items:center; color:#476d87; background:#eaf1f5; border-radius:7px; }
+.mesa-activity-icon--1 { color:#8a7358;background:#f3eee7; }
+.mesa-activity-icon--2 { color:#537e71;background:#eaf2ed; }
+.mesa-activity-icon--3 { color:#77709a;background:#efedf5; }
+.mesa-activity-icon--4 { color:#4f8090;background:#eaf3f4; }
+.mesa-activity-icon--5 { color:#9a6e64;background:#f5eeeb; }
+.mesa-drawer-action { margin-top:24px; }
+.mesa-drawer-action button { width:100%; display:flex; justify-content:center; align-items:center; gap:9px; background:#23496d; color:#fff; border:0; border-radius:8px; padding:12px; font:650 12px Inter,sans-serif; cursor:pointer; transition:background .18s ease; }
+.mesa-drawer-action button:hover { background:#183954; }
+.mesa-drawer-action p { text-align:center; font-size:10px; color:#87939d; margin:10px 0 0; }
+.mesa-full-profile { padding-top:3px; }
+.mesa-full-profile h3 { margin:0 0 10px; font-size:20px; letter-spacing:-.04em; }
+.mesa-full-profile > p:not(.mesa-eyebrow) { margin:0 0 24px; line-height:1.7; font-size:13px; color:#647583; }
+.mesa-profile-fact { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:1px solid #e9eef1; font-size:12px; }
+.mesa-profile-fact span { display:flex; align-items:center; gap:9px; color:#6c7e8d; }
+.mesa-profile-fact strong { color:#2b465c; }
+.mesa-profile-note { display:flex; gap:10px; margin-top:24px; padding:14px; border-radius:8px; background:#f0f5f7; color:#6e818e; font-size:10px; line-height:1.55; }
+.mesa-profile-note svg { flex:0 0 auto; color:#4d718b; }
+@keyframes mesa-fade-in { from { opacity:0; } to { opacity:1; } }
+@keyframes mesa-drawer-in { from { transform:translateX(24px); opacity:.85; } to { transform:translateX(0); opacity:1; } }
+
+@media (max-width: 850px) {
+  .mesa-board-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mesa-other-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .mesa-heading { align-items:flex-start; gap:14px; padding:25px 0 20px; }
+  .mesa-year-select { gap:5px; font-size:10px; }
+  .mesa-year-select > svg { display:none; }
+  .mesa-select-control select { padding:7px 26px 7px 9px; }
+  .mesa-heading h2 { font-size:29px; }
+  .mesa-intro { max-width:320px; font-size:12px; line-height:1.5; }
+  .mesa-section-heading { gap:8px; }
+  .mesa-section-heading h3 { font-size:14px; }
+  .mesa-heading-note { display:none; }
+  .mesa-board-grid { gap:10px; }
+  .mesa-person-card { padding:16px 10px 11px; }
+  .mesa-person-card--featured .mesa-portrait { width:88px;height:88px; }
+  .mesa-portrait { width:68px;height:68px; }
+  .mesa-card-name { font-size:12px; min-height:31px; }
+  .mesa-card-stats strong { font-size:12px; }
+  .mesa-other-header { margin-top:29px; }
+  .mesa-other-header h3 { font-size:18px; }
+  .mesa-other-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .mesa-other-grid .mesa-person-card { padding:14px 9px 10px; }
+  .mesa-other-grid .mesa-portrait { width:82px;height:82px; }
+  .mesa-disclaimer { width:100%; margin-left:22px; }
+  .mesa-drawer { width:100%; }
+  .mesa-drawer-top { min-height:54px; padding:0 18px; }
+  .mesa-drawer-scroll { padding:21px 20px; }
+  .mesa-drawer-identity { gap:13px; }
+  .mesa-drawer-portrait { width:78px;height:78px; }
+  .mesa-drawer-identity h2 { font-size:20px; }
+}
+@media (max-width: 360px) {
+  .mesa-heading h2 { font-size:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesa-person-card,.mesa-overlay,.mesa-drawer { animation:none; transition:none; }
+}
+
+/* The dialog is portaled; its tokens and positioning must not depend on its section parent. */
+.mesa-drawer { position:fixed; top:0; right:0; z-index:1001; color:var(--mesa-ink); font-family:Inter,sans-serif; }
+.mesa-overlay { z-index:1000; }
+.mesa-initials { display:grid; place-items:center; background:#e8f0f6; color:#24476d; font-size:24px; font-weight:700; }
+.mesa-status { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:22px; background:white; border:1px solid var(--mesa-line); border-radius:10px; color:#526778; font-size:14px; }
+.mesa-status button { color:#24476d; text-decoration:underline; font-weight:600; }
+.mesa-personal-facts { margin-top:20px; }
+.mesa-personal-facts dt { color:#526778; }
+.mesa-personal-facts dd { text-align:right; margin-left:16px; max-width:65%; overflow-wrap:anywhere; }
+.mesa-profile-link { display:flex; align-items:center; justify-content:center; gap:9px; padding:12px; border-radius:8px; background:#23496d; color:white; font-size:12px; font-weight:650; }
+.mesa-profile-link:hover { background:#183954; }
+.mesa-contact-link { display:block; text-align:center; margin-top:13px; color:#355d7d; font-size:12px; text-decoration:underline; }
+.mesa-drawer a:focus-visible { outline:3px solid #83aac7; outline-offset:3px; }
+
+/* Public-facing council cards follow the Urânia green identity. */
+.mesa-section {
+  --mesa-ink: #252525;
+  --mesa-blue: #0B663C;
+  --mesa-blue-deep: #084d2e;
+  --mesa-sky: #e7f2e9;
+  --mesa-paper: #f5f8f3;
+}
+.mesa-heading h2,
+.mesa-section-heading h3 { color: #0B663C; }
+.mesa-heading-icon,
+.mesa-activity-icon { background: #e7f2e9; color: #0B663C; }
+.mesa-person-card:focus-visible,
+.mesa-year-select select:focus-visible,
+.mesa-drawer button:focus-visible,
+.mesa-drawer a:focus-visible { outline-color: #169E58; }
+.mesa-office-pill,
+.mesa-drawer-action button,
+.mesa-profile-link { background: #0B663C; }
+.mesa-drawer-action button:hover,
+.mesa-profile-link:hover { background: #084d2e; }
+.mesa-attendance-primary strong,
+.mesa-card-stats strong { color: #0B663C; }
+.mesa-initials { background: #e7f2e9; color: #0B663C; }
+
+.dark .mesa-section { background: #17211b; color: #f3f6f1; }
+.dark .mesa-section :is(.mesa-heading h2, .mesa-section-heading h3, .mesa-card-name, .mesa-card-stats strong, .mesa-other-header h3) {
+  color: #f3f6f1;
+}
+.dark .mesa-section :is(.mesa-person-card, .mesa-select-control select) {
+  background: #202c24;
+  border-color: #3a4a3e;
+  color: #f3f6f1;
+}
+.dark .mesa-section :is(.mesa-card-office, .mesa-stat-label, .mesa-count, .mesa-eyebrow, .mesa-intro) {
+  color: #c0cec2;
+}
+.dark .mesa-drawer { background: #17211b; color: #f3f6f1; }
+.dark .mesa-drawer :is(.mesa-drawer-identity h2, .mesa-drawer-section-title h3, .mesa-activity-header h3, .mesa-activity-total strong, .mesa-activity-row > strong, .mesa-profile-fact strong) {
+  color: #f3f6f1;
+}
+.dark .mesa-drawer :is(.mesa-attendance-panel, .mesa-profile-note, .mesa-close-button) {
+  background: #202c24;
+  border-color: #3a4a3e;
+  color: #d5e0d7;
+}

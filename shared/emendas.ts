@@ -1,0 +1,1 @@
+export const MAX_EMENDA_ATTACHMENT_BYTES = 200 * 1024 * 1024;

@@ -1,0 +1,22 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+/generated-artifacts/
+# Local data, backups, and private uploads; do not publish to GitHub
+/.agents/
+/backups/
+/backup_*.txt
+/backup_*.sql.gz
+/*cookies.txt
+/database-export-*.json
+/migration-report*.json
+/uploads-audit-*.json
+/restore_log.txt
+/uploads/activities/
+/uploads/documents/
+/final_session.txt
+/new_session.txt
+/temp/

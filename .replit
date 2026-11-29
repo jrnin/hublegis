@@ -1,0 +1,67 @@
+modules = ["nodejs-20", "web", "python-base-3.13", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["jq", "imagemagick", "ghostscript", "graphicsmagick", "poppler_utils"]
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 23636
+externalPort = 3000
+
+[objectStorage]
+defaultBucketID = "replit-objstore-87fc87aa-2537-459c-aa87-21bd1960579c"
+
+[agent]
+integrations = ["javascript_websocket:1.0.0", "javascript_database:1.0.0", "javascript_object_storage:1.0.0"]
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 300000
+
+[userenv]
+
+[userenv.shared]
+CLOUDFLARE_R2_ACCOUNT_ID = "0bc68a9db80a7dee28a8f72a9f07ca06"
+CLOUDFLARE_R2_BUCKET = "camaraurania"
+PROCUREMENT_STORAGE_PROVIDER = "r2"
+
+[userenv.development]
+APP_RUNTIME_MODE = "development"
+DEV_DATABASE_NAME = "heliumdb"
+
+[userenv.production]
+APP_RUNTIME_MODE = "production"
+PROD_DATABASE_NAME = "neondb"
+SESSION_AGENDA_NOTICE_FROM_EMAIL = "contato@cmurania.sp.gov.br"

@@ -1,0 +1,44 @@
+import { officialLinks } from "./municipality";
+import type { MenuNode } from "./siteMenus";
+
+const items: MenuNode[] = [];
+function node(id: string, label: string, href = "", parentId: string | null = null, kind: MenuNode["kind"] = "link", icon: MenuNode["icon"] = "None", description = "") {
+  const external = /^https?:/.test(href);
+  items.push({ id, label, href: href.replace(/ /g, "%20"), parentId, kind, icon, description, external, newTab: external, order: items.filter(i => i.parentId === parentId).length, enabled: true });
+}
+node("inicio", "Início", "/");
+node("vereadores", "Vereadores", "/vereadores", null, "submenu");
+node("mesa", "Mesa Diretora", "/mesa-diretora", "vereadores");
+node("comissoes", "Comissões", "/comissoes", "vereadores");
+node("parlamentares", "Vereadores", "/vereadores?tipo=Vereador", "vereadores");
+node("atividades", "Atividades Legislativas", "/atividades", null, "mega");
+node("proposicoes", "Proposições e Documentos", "", "atividades", "group");
+node("indicacoes", "Indicações", "/atividades?tipo=Indicação", "proposicoes", "link", "Lightbulb", "Sugestões dos vereadores ao poder executivo");
+node("requerimentos", "Requerimentos", "/atividades?tipo=Requerimento", "proposicoes", "link", "FileText", "Solicitações de informações e providências");
+node("mocao", "Moção", "/atividades?tipo=Moção", "proposicoes", "link", "Scale", "Manifestações do poder legislativo");
+node("pauta", "Pauta", "/atividades?tipo=Pauta", "proposicoes", "link", "ScrollText", "Ordem do dia das sessões legislativas");
+node("documentos", "Documentos", "/documentos", "proposicoes", "link", "Folder", "Documentos oficiais e atas");
+node("projetos", "Projetos e Legislação", "", "atividades", "group");
+node("projeto-lei", "Projeto de Lei", "/atividades?tipo=Projeto%20de%20Lei", "projetos", "link", "Edit3", "Propostas de criação ou alteração de leis");
+node("projeto-resolucao", "Projeto de Resolução", "/atividades?tipo=Projeto%20de%20Resolução", "projetos", "link", "FileEdit", "Regulamentações internas da câmara");
+node("projeto-decreto-legislativo", "Projeto de Decreto Legislativo", "/atividades?tipo=Projeto%20de%20Decreto%20Legislativo", "projetos", "link", "Gavel", "Atos do poder legislativo com força de lei");
+node("projeto-decreto", "Projeto de Decreto", "/atividades?tipo=Projeto%20de%20Decreto", "projetos", "link", "FileText", "Decretos propostos pelo poder legislativo");
+node("sessoes", "Sessões Legislativas", "/sessoes", "projetos", "link", "Calendar", "Acompanhe as reuniões do legislativo");
+node("leis", "Leis", "https://cespro.com.br/visualizarLegislacao.php?cdMunicipio=3031", "projetos", "link", "ExternalLink", "Consulta ao acervo de leis do município");
+node("anteriores", "Exercícios Anteriores", "", "atividades", "group");
+node("transparencia-anterior", "Transparência", officialLinks.transparency, "anteriores", "link", "Calendar", "Portal da Transparência do legislativo");
+node("transparencia", "Transparência", "/transparencia", null, "mega");
+node("financeiras", "Informações Financeiras", "", "transparencia", "group");
+node("licitacoes", "Licitações", "/licitacoes", "financeiras", "link", "FileText", "Processos licitatórios realizados pela câmara");
+node("contratos", "Contratos", "/contratos", "financeiras", "link", "Archive", "Contratos firmados e vigentes");
+node("balancetes", "Balancetes", officialLinks.transparency, "financeiras", "link", "BarChart3", "Relatórios financeiros e balancetes mensais");
+node("contas", "Prestação de Contas", officialLinks.accounts, "financeiras", "link", "DollarSign", "Demonstrativos contábeis e financeiros");
+node("controle", "Controle Interno", "/documentos?tipo=Controle%20Interno", "financeiras", "link", "Shield", "Documentos de auditoria e controle interno");
+node("estrutura", "Estrutura e Recursos", "", "transparencia", "group");
+node("radar", "Radar da Transparência", "https://radardatransparencia.atricon.org.br/", "estrutura", "link", "Eye", "Avaliação da transparência municipal");
+node("organograma", "Estrutura Organizacional", officialLinks.organization, "estrutura", "link", "Building", "Organograma e estrutura da câmara");
+node("rh", "Recursos Humanos", officialLinks.staff, "estrutura", "link", "Users", "Informações sobre servidores e folha");
+node("faq", "Perguntas e Respostas", officialLinks.faq, "estrutura", "link", "HelpCircle", "Esclarecimentos sobre transparência");
+node("ouvidoria", "Ouvidoria", "/ouvidoria");
+node("contato", "Contato", "/contato");
+export const defaultMenuItems: MenuNode[] = items;

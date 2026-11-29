@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+.public-portal {
+  --public-hero-gradient: linear-gradient(110deg, #0B663C, color-mix(in srgb, #169E58 65%, #0B663C));
+  font-family: "Inter", sans-serif;
+}
+
+.public-portal,
+.public-portal * {
+  box-sizing: border-box;
+}

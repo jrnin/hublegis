@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário de homologação institucional — Emendas Impositivas</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #0b663c;
+      --green-dark: #084b2d;
+      --green-soft: #eaf4ee;
+      --gold: #f2c94c;
+      --ink: #1e293b;
+      --muted: #5b6778;
+      --line: #d7e0da;
+      --paper: #fff;
+      --canvas: #f2f5f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { width: min(1080px, calc(100% - 32px)); margin: 28px auto 56px; }
+    .hero {
+      padding: 30px 34px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(118deg, var(--green-dark), var(--green) 72%, #169e58);
+      box-shadow: 0 12px 30px #0b663c1c;
+    }
+    .eyebrow { margin: 0 0 8px; color: #e3f3e8; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 36px); line-height: 1.16; }
+    .hero p:last-child { max-width: 780px; margin: 14px 0 0; color: #f2f8f4; }
+    .notice {
+      margin: 18px 0;
+      padding: 15px 18px;
+      border: 1px solid #e5c553;
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      background: #fffaf0;
+      color: #554719;
+    }
+    .notice strong { color: #3f3514; }
+    section, .decision {
+      margin-top: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 3px 12px #0b663c08;
+    }
+    h2 { margin: 0 0 12px; color: var(--green-dark); font-size: 21px; }
+    h3 { margin: 0; color: var(--ink); font-size: 17px; line-height: 1.35; }
+    p { margin: 8px 0; }
+    .hint, .responsibility { color: var(--muted); font-size: 13px; }
+    .responsibility {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 650;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    label, .field-title { font-size: 13px; font-weight: 700; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #bfcac2;
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid #169e5838;
+      border-color: var(--green);
+    }
+    .decision { border-top: 4px solid var(--green); }
+    .decision > p { color: var(--muted); }
+    .decision-grid { display: grid; grid-template-columns: minmax(180px, .65fr) 1.35fr; gap: 14px; margin-top: 14px; }
+    .approval {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+    .approval h4 { margin: 0 0 10px; color: var(--green-dark); font-size: 14px; }
+    .signatures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .signature-box { padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+    .signature-box h5 { margin: 0 0 9px; font-size: 13px; }
+    .signature-box .grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .signature-line { margin-top: 24px; border-bottom: 1px solid #64748b; padding-bottom: 4px; color: var(--muted); font-size: 12px; }
+    .checklist { padding-left: 20px; }
+    .checklist li { margin: 7px 0; }
+    footer { margin-top: 20px; padding: 18px 4px; color: var(--muted); font-size: 12px; text-align: center; }
+    .print-button {
+      position: fixed; right: 22px; bottom: 22px;
+      border: 0; border-radius: 999px; padding: 12px 18px;
+      background: var(--green); color: white; font: inherit; font-weight: 700;
+      box-shadow: 0 5px 18px #0b663c55; cursor: pointer;
+    }
+    .print-button:hover { background: var(--green-dark); }
+    @media (max-width: 680px) {
+      main { width: min(100% - 20px, 1080px); margin-top: 10px; }
+      .hero, section, .decision { padding: 18px; border-radius: 12px; }
+      .grid, .decision-grid, .signatures { grid-template-columns: 1fr; }
+      .print-button { right: 12px; bottom: 12px; }
+    }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: white; font-size: 10pt; }
+      main { width: 100%; margin: 0; }
+      .hero { padding: 18px; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .notice, section, .decision { break-inside: avoid; box-shadow: none; }
+      .decision { padding: 14px; }
+      .decision-grid { grid-template-columns: 1fr 2fr; }
+      .print-button { display: none; }
+      input, select, textarea { border-color: #87928b; }
+      textarea { min-height: 62px; }
+      .signature-line { margin-top: 18px; }
+      footer { break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">HabitaLegis · Câmara Municipal de Urânia/SP</p>
+    <h1>Formulário de homologação institucional</h1>
+    <p>Matriz de perfis, ações, limites e compartilhamento do módulo de Emendas Impositivas. Preencher pelas autoridades formalmente designadas, dentro da competência de cada instituição.</p>
+  </header>
+
+  <div class="notice" role="note">
+    <strong>Este formulário não ativa permissões.</strong>
+    É um instrumento de registro da decisão institucional. A equipe técnica deverá conferir as aprovações, implementar separadamente as regras autorizadas e testar os limites antes de habilitar qualquer operação. Não aprove em nome de outra instituição.
+  </div>
+
+  <section aria-labelledby="identificacao">
+    <h2 id="identificacao">Identificação da deliberação</h2>
+    <div class="grid">
+      <div class="field"><label for="ref">Processo, ata ou referência institucional</label><input id="ref" autocomplete="off"></div>
+      <div class="field"><label for="version">Versão da matriz analisada</label><input id="version" value="Proposta B3-A.1 · docs 65 e 67" readonly></div>
+      <div class="field"><label for="date">Data da deliberação</label><input id="date" type="date"></div>
+      <div class="field"><label for="municipality">Município</label><input id="municipality" value="Urânia/SP"></div>
+    </div>
+    <p class="hint">A proposta não está homologada. Registre decisões, ressalvas e itens pendentes. Se houver mudança de versão ou de regra, identifique-a no campo de referência.</p>
+  </section>
+
+  <section aria-labelledby="instrucoes">
+    <h2 id="instrucoes">Como preencher</h2>
+    <ul class="checklist">
+      <li>Marque uma decisão por item; deixe “Não deliberado” se ainda faltar análise.</li>
+      <li>Descreva perfis autorizados, ações, organização/município, estados do processo, limites e condições. “Aprovar” sem delimitar o escopo não define uma permissão implementável.</li>
+      <li>Para decisões compartilhadas, cada instituição registra sua própria aprovação. Uma assinatura não substitui a outra.</li>
+      <li>Não presuma que administrador global, login Replit ou vínculo em outra organização conceda autoridade institucional.</li>
+      <li>Não use este formulário para informar senhas, tokens, credenciais ou dados pessoais de beneficiários.</li>
+    </ul>
+  </section>
+
+  <article class="decision">
+    <h3>D1 — Quem pode apresentar uma emenda?</h3>
+    <span class="responsibility">Decisão da Câmara</span>
+    <p>Definir se a apresentação cabe ao parlamentar, bancada ou outro autor; como validar autoria, representação e eventual delegação.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d1-state">Deliberação</label><select id="d1-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d1-rule">Perfis, condições e ressalvas aprovados</label><textarea id="d1-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação competente</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d1-c-name">Representante / cargo</label><input id="d1-c-name"></div><div class="field"><label for="d1-c-date">Data</label><input id="d1-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D2 — Quem pode criar e editar rascunhos?</h3>
+    <span class="responsibility">Decisão da Câmara</span>
+    <p>Definir criação pelo autor ou equipe delegada, edição, coautoria, delegação, autoria registrada e o que muda após protocolo.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d2-state">Deliberação</label><select id="d2-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d2-rule">Perfis, condições, limites de edição e ressalvas</label><textarea id="d2-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação competente</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d2-c-name">Representante / cargo</label><input id="d2-c-name"></div><div class="field"><label for="d2-c-date">Data</label><input id="d2-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D3 — Quem protocola ou encaminha a proposta?</h3>
+    <span class="responsibility">Decisão da Câmara</span>
+    <p>Definir autoridade, assinatura/aprovação anterior, completude, destinatário, retorno para correção e momento em que a proposta se torna imutável.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d3-state">Deliberação</label><select id="d3-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d3-rule">Autoridade, fluxo e condições</label><textarea id="d3-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação competente</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d3-c-name">Representante / cargo</label><input id="d3-c-name"></div><div class="field"><label for="d3-c-date">Data</label><input id="d3-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D4 — Quem recebe, designa, analisa e valida tecnicamente?</h3>
+    <span class="responsibility">Decisão da Prefeitura</span>
+    <p>Definir unidades e perfis executivos, segregação entre análise e validação, atribuição de responsáveis e condições de recebimento.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d4-state">Deliberação</label><select id="d4-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d4-rule">Perfis, unidades, fluxo e ressalvas</label><textarea id="d4-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação competente</h4><div class="signatures">
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d4-p-name">Representante / cargo</label><input id="d4-p-name"></div><div class="field"><label for="d4-p-date">Data</label><input id="d4-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D5 — Como registrar, validar, contestar e revisar impedimentos?</h3>
+    <span class="responsibility">Prefeitura · fluxo compartilhado com a Câmara</span>
+    <p>Definir atores, motivos, justificativas, evidências, comunicação, contraditório e revisão. A Câmara valida o fluxo compartilhado dentro de sua competência; isso não transfere a decisão executiva.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d5-state">Deliberação</label><select id="d5-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d5-rule">Procedimento e limites autorizados</label><textarea id="d5-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d5-p-name">Representante / cargo</label><input id="d5-p-name"></div><div class="field"><label for="d5-p-date">Data</label><input id="d5-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d5-c-name">Representante / cargo</label><input id="d5-c-name"></div><div class="field"><label for="d5-c-date">Data</label><input id="d5-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D6 — Quem solicita e quem autoriza/efetiva remanejamentos?</h3>
+    <span class="responsibility">Atos separados da Câmara e da Prefeitura</span>
+    <p>Separar solicitação legislativa, autorização competente, análise técnica e lançamento executivo. Solicitar não significa aprovar nem efetivar.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d6-state">Deliberação</label><select id="d6-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d6-rule">Atores e fluxo de cada instituição</label><textarea id="d6-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal — solicitação / autorização legislativa</h5><div class="grid"><div class="field"><label for="d6-c-name">Representante / cargo</label><input id="d6-c-name"></div><div class="field"><label for="d6-c-date">Data</label><input id="d6-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+      <div class="signature-box"><h5>Prefeitura — análise / execução</h5><div class="grid"><div class="field"><label for="d6-p-name">Representante / cargo</label><input id="d6-p-name"></div><div class="field"><label for="d6-p-date">Data</label><input id="d6-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D7 — Quem registra e valida informações de execução?</h3>
+    <span class="responsibility">Prefeitura · consulta da Câmara nos limites aprovados</span>
+    <p>Definir evidências, documentos comprobatórios, validação, correção e compartilhamento de informações de execução.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d7-state">Deliberação</label><select id="d7-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d7-rule">Requisitos e limites da consulta compartilhada</label><textarea id="d7-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por competência</h4><div class="signatures">
+      <div class="signature-box"><h5>Prefeitura Municipal — registro e validação</h5><div class="grid"><div class="field"><label for="d7-p-name">Representante / cargo</label><input id="d7-p-name"></div><div class="field"><label for="d7-p-date">Data</label><input id="d7-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+      <div class="signature-box"><h5>Câmara Municipal — consulta/acompanhamento</h5><div class="grid"><div class="field"><label for="d7-c-name">Representante / cargo</label><input id="d7-c-name"></div><div class="field"><label for="d7-c-date">Data</label><input id="d7-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência da aprovação</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D8 — Quais perfis podem consultar históricos e quais campos?</h3>
+    <span class="responsibility">Decisão compartilhada · proteção de dados</span>
+    <p>Separar histórico operacional de trilha de segurança; definir município, organização, classificação, minimização e dados pessoais consultáveis.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d8-state">Deliberação</label><select id="d8-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d8-rule">Perfis, campos, classes e exceções</label><textarea id="d8-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d8-c-name">Representante / cargo</label><input id="d8-c-name"></div><div class="field"><label for="d8-c-date">Data</label><input id="d8-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d8-p-name">Representante / cargo</label><input id="d8-p-name"></div><div class="field"><label for="d8-p-date">Data</label><input id="d8-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D9 — Como classificar e compartilhar dados e documentos?</h3>
+    <span class="responsibility">Decisão compartilhada · revisão jurídica/proteção de dados</span>
+    <p>Avaliar conteúdo interno, compartilhável, pessoal protegido, restrito ou público, por campo e documento. Anexo não se torna público automaticamente.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d9-state">Deliberação</label><select id="d9-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d9-rule">Classificação, acesso, minimização e revisão</label><textarea id="d9-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição e competência</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d9-c-name">Representante / cargo</label><input id="d9-c-name"></div><div class="field"><label for="d9-c-date">Data</label><input id="d9-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d9-p-name">Representante / cargo</label><input id="d9-p-name"></div><div class="field"><label for="d9-p-date">Data</label><input id="d9-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D10 — Quem aprova, publica, corrige ou retira informações?</h3>
+    <span class="responsibility">Instituição publicadora · governança compartilhada quando aplicável</span>
+    <p>Definir responsável, revisão, campos/documentos liberados, versão publicada, correção e retirada. Publicação nunca é automática por estado ou anexo.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d10-state">Deliberação</label><select id="d10-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d10-rule">Autoridade, revisão, critérios e exceções</label><textarea id="d10-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d10-c-name">Representante / cargo</label><input id="d10-c-name"></div><div class="field"><label for="d10-c-date">Data</label><input id="d10-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d10-p-name">Representante / cargo</label><input id="d10-p-name"></div><div class="field"><label for="d10-p-date">Data</label><input id="d10-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D11 — Quem cria, altera, revisa e revoga vínculos institucionais?</h3>
+    <span class="responsibility">Cada instituição, somente no próprio escopo</span>
+    <p>Definir autoridade delegante, vigência, revisão periódica, revogação, segregação e auditoria. Gestão de vínculo não equivale a administrar contas globais ou login.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d11-state">Deliberação</label><select id="d11-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d11-rule">Autoridades, vigência, recertificação e controles</label><textarea id="d11-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação de cada instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d11-c-name">Representante / cargo</label><input id="d11-c-name"></div><div class="field"><label for="d11-c-date">Data</label><input id="d11-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d11-p-name">Representante / cargo</label><input id="d11-p-name"></div><div class="field"><label for="d11-p-date">Data</label><input id="d11-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D12 — Quais configurações são locais e quais são compartilhadas?</h3>
+    <span class="responsibility">Cada instituição · governança conjunta para configurações comuns</span>
+    <p>Identificar proprietário, aprovador, versionamento e impacto. Uma instituição não altera regras operacionais pertencentes à outra.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d12-state">Deliberação</label><select id="d12-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d12-rule">Configurações por escopo e fluxo de mudança</label><textarea id="d12-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d12-c-name">Representante / cargo</label><input id="d12-c-name"></div><div class="field"><label for="d12-c-date">Data</label><input id="d12-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d12-p-name">Representante / cargo</label><input id="d12-p-name"></div><div class="field"><label for="d12-p-date">Data</label><input id="d12-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D13 — Quais ações e estados compõem a política de acesso?</h3>
+    <span class="responsibility">Decisão compartilhada · detalhar regras por recurso e perfil</span>
+    <p>Validar o vocabulário de ações e estados, consulta institucional e pública, escopos, tipos de organização e restrições. Cada concessão deverá ser explícita e testável.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d13-state">Deliberação</label><select id="d13-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d13-rule">Catálogo aprovado de ações, estados e limites</label><textarea id="d13-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação por instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d13-c-name">Representante / cargo</label><input id="d13-c-name"></div><div class="field"><label for="d13-c-date">Data</label><input id="d13-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d13-p-name">Representante / cargo</label><input id="d13-p-name"></div><div class="field"><label for="d13-p-date">Data</label><input id="d13-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <article class="decision">
+    <h3>D14 — Qual a vigência e o processo de recertificação dos vínculos?</h3>
+    <span class="responsibility">Cada instituição, para os próprios vínculos</span>
+    <p>Definir duração, responsável pela revisão periódica, evidência exigida e processo de suspensão/revogação.</p>
+    <div class="decision-grid">
+      <div class="field"><label for="d14-state">Deliberação</label><select id="d14-state"><option value="">Selecione</option><option>Aprovar</option><option>Aprovar com ressalvas</option><option>Rejeitar</option><option>Não deliberado</option></select></div>
+      <div class="field"><label for="d14-rule">Prazos, responsáveis e evidência de recertificação</label><textarea id="d14-rule"></textarea></div>
+    </div>
+    <div class="approval"><h4>Aprovação de cada instituição</h4><div class="signatures">
+      <div class="signature-box"><h5>Câmara Municipal</h5><div class="grid"><div class="field"><label for="d14-c-name">Representante / cargo</label><input id="d14-c-name"></div><div class="field"><label for="d14-c-date">Data</label><input id="d14-c-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+      <div class="signature-box"><h5>Prefeitura Municipal</h5><div class="grid"><div class="field"><label for="d14-p-name">Representante / cargo</label><input id="d14-p-name"></div><div class="field"><label for="d14-p-date">Data</label><input id="d14-p-date" type="date"></div></div><div class="signature-line">Assinatura / referência</div></div>
+    </div></div>
+  </article>
+
+  <section aria-labelledby="perfil">
+    <h2 id="perfil">Perfis candidatos — validar antes de qualquer concessão</h2>
+    <p class="hint">Os rótulos abaixo são candidatos da proposta, não papéis ativos. Assinale somente os que a instituição aprovar e complete o limite. Nenhum papel global/técnico recebe autoridade institucional por padrão.</p>
+    <div class="grid">
+      <div class="field"><label for="roles-camara">Câmara — perfis e limites aprovados</label><textarea id="roles-camara" placeholder="Gestor legislativo, parlamentar, equipe técnica, consulta institucional..."></textarea></div>
+      <div class="field"><label for="roles-prefeitura">Prefeitura — perfis e limites aprovados</label><textarea id="roles-prefeitura" placeholder="Gestor executivo, equipe técnica, consulta institucional..."></textarea></div>
+      <div class="field"><label for="roles-control">Controle interno — instituição, competência e limites</label><textarea id="roles-control"></textarea></div>
+      <div class="field"><label for="roles-public">Consulta pública — campos e documentos explicitamente publicados</label><textarea id="roles-public"></textarea></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ressalvas">
+    <h2 id="ressalvas">Ressalvas, decisões pendentes e condições para implementação</h2>
+    <div class="field"><label for="general-notes">Registrar itens rejeitados, pendentes, divergências e documentos de referência</label><textarea id="general-notes" style="min-height:140px"></textarea></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="field"><label for="implementation-conditions">Condições anteriores à ativação técnica</label><textarea id="implementation-conditions"></textarea></div>
+      <div class="field"><label for="review-date">Data ou marco para revisão da deliberação</label><input id="review-date"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="validacao-final">
+    <h2 id="validacao-final">Registro de aprovação institucional</h2>
+    <p>Assinaturas abaixo registram apenas a deliberação nos itens e limites preenchidos. A ativação no sistema exige conferência técnica posterior, implementação e testes; não ocorre ao preencher este arquivo.</p>
+    <div class="signatures">
+      <div class="signature-box">
+        <h5>Câmara Municipal de Urânia</h5>
+        <div class="field"><label for="final-c-name">Nome e cargo da autoridade competente</label><input id="final-c-name"></div>
+        <div class="grid" style="margin-top:10px"><div class="field"><label for="final-c-date">Data</label><input id="final-c-date" type="date"></div><div class="field"><label for="final-c-ref">Ato / referência</label><input id="final-c-ref"></div></div>
+        <div class="signature-line">Assinatura</div>
+      </div>
+      <div class="signature-box">
+        <h5>Prefeitura Municipal de Urânia</h5>
+        <div class="field"><label for="final-p-name">Nome e cargo da autoridade competente</label><input id="final-p-name"></div>
+        <div class="grid" style="margin-top:10px"><div class="field"><label for="final-p-date">Data</label><input id="final-p-date" type="date"></div><div class="field"><label for="final-p-ref">Ato / referência</label><input id="final-p-ref"></div></div>
+        <div class="signature-line">Assinatura</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Documento de trabalho baseado na matriz B3-A.1. Não constitui parecer jurídico, não substitui atos institucionais e não altera configurações do sistema.
+  </footer>
+</main>
+<button class="print-button" type="button" onclick="window.print()" aria-label="Imprimir ou salvar o formulário como PDF">Imprimir / salvar PDF</button>
+</body>
+</html>

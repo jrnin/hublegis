@@ -1,0 +1,24 @@
+.budget-section {
+  font-family: Inter, sans-serif;
+}
+
+.budget-section *,
+.budget-section *::before,
+.budget-section *::after {
+  box-sizing: border-box;
+}
+
+.budget-section a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .budget-section *,
+  .budget-section *::before,
+  .budget-section *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

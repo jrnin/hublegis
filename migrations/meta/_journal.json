@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1749725909836,
+      "tag": "0000_breezy_amphibian",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790966072074,
+      "tag": "0001_ouvidoria_esic_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790973600000,
+      "tag": "0002_ouvidoria_citizen_portal",
+      "breakpoints": true
+    }
+  ]
+}

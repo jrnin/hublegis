@@ -1,0 +1,278 @@
+/* Shared portal appearance; the variant styles continue to own page layout. */
+.at-page{
+  --portal-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --portal-primary: hsl(var(--primary));
+  --portal-ink: hsl(var(--foreground));
+  --portal-muted: hsl(var(--muted-foreground));
+  --portal-line: hsl(var(--border));
+  --portal-surface: hsl(var(--card));
+  --portal-soft: hsl(var(--muted));
+  --at-ink: var(--portal-ink);
+  --at-navy: var(--portal-ink);
+  --at-blue: var(--portal-primary);
+  --at-blue-mid: var(--portal-primary);
+  --at-pale: var(--portal-soft);
+  --at-sky: hsl(var(--primary) / .12);
+  --at-paper: hsl(var(--background));
+  --at-sand: var(--portal-soft);
+  --at-coral: var(--portal-primary);
+  --at-muted: var(--portal-muted);
+  --at-line: var(--portal-line);
+  background: hsl(var(--background));
+  color: var(--portal-ink);
+  font-family: var(--portal-font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.at-page :is(h1, h2, h3, span, strong, small, em, button, input, select){
+  font-family: var(--portal-font);
+}
+.at-page :is(h1, h2, h3){
+  color: var(--portal-ink);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.at-page .at-hero h1{
+  font-size: clamp(2.25rem, 5.7vw, 4.55rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+.at-page .at-hero h1 em {
+  font-style: normal;
+  font-weight: inherit;
+  color: #c8e77a;
+}
+.at-page :is(p, .at-service-copy p, .at-law-item p, .at-report-card > p){
+  font-size: .875rem;
+  line-height: 1.65;
+}
+.at-page .at-hero-text{ font-size: 1rem; line-height: 1.75; }
+.at-page :is(.at-section-heading h2, .at-rights-intro h2, .at-contact-main h2){
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+}
+.at-page :is(.at-help-card h2, .at-track-info h2, .at-metrics h2, .at-dialog h2){ font-size: 1.5rem; }
+.at-page .at-report-card h3{
+  font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em;
+}
+.at-page .at-brand strong{ color: var(--portal-ink); font-size: 1rem; font-weight: 700; }
+.at-page :is(.at-eyebrow, .at-help-card-head, .at-service-number span, .at-rights-badge, .at-report-tag, .at-report-filters label){
+  font-size: .75rem; font-weight: 700; letter-spacing: .07em;
+}
+.at-page :is(.at-help-shortcut strong, .at-help-shortcut small, .at-service-chips span, .at-metric > span, .at-metric > small, .at-report-period, .at-contact-details span, .at-contact-details strong, .at-footer-brand strong, .at-footer-brand small){
+  font-size: .8125rem; line-height: 1.55;
+}
+.at-page .at-metric strong{ font-weight: 800; color: var(--portal-primary); letter-spacing: -.04em; }
+.at-page .at-metrics-period { font-size: .875rem; color: var(--portal-muted); }
+.at-page :is(.at-nav a, .at-hero-link){ font-size: .875rem; font-weight: 600; }
+
+.at-page :is(.at-nav a, .at-eyebrow, .at-head-icon, .at-help-shortcut > svg, .at-dept-note svg, .at-service-number, .at-report-icon, .at-report-tag, .at-law-index, .at-law-item a, .at-contact-details > div > svg, .at-final-reminder svg, .at-dialog-mark){
+  color: var(--portal-primary);
+}
+.at-page :is(.at-report-disclaimer strong, .at-filter-note, .at-rights-badge) { color: var(--portal-primary); }
+.at-page :is(.at-metric > span, .at-metric > small) { color: var(--portal-muted); }
+.at-page :is(.at-hero-link, .at-service-action) { color: var(--portal-primary) !important; }
+.at-page :is(.at-hero-text, .at-hero-reassurance, .at-help-card > p, .at-help-shortcut small, .at-help-card-foot, .at-service-copy p, .at-service-number span, .at-dept-note, .at-metrics-caption, .at-report-card > p, .at-report-period, .at-report-disclaimer, .at-rights-intro > p, .at-law-item p, .at-contact-main > p, .at-contact-details span, .at-dialog-intro, .at-dialog-foot){
+  color: var(--portal-muted);
+}
+.at-page :is(.at-report-period strong, .at-contact-details strong, .at-final-reminder strong, .at-law-item h3){ color: var(--portal-ink); }
+
+.at-page .at-hero {
+  color: #fff;
+  background: var(--public-hero-gradient);
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+}
+.at-page .at-hero h1,
+.at-page .at-hero .at-hero-text { color: var(--portal-ink) !important; }
+.at-page .at-hero .at-eyebrow,
+.at-page .at-hero .at-hero-link { color: var(--portal-primary) !important; }
+.at-page .at-hero .at-hero-reassurance { color: var(--portal-muted) !important; }
+.at-page .at-hero:after { border-color: rgb(255 255 255 / 16%); box-shadow: 0 0 0 46px rgb(255 255 255 / 3%), 0 0 0 94px rgb(255 255 255 / 2%); }
+.at-page :is(.at-help-card, .at-report-card, .at-dialog){
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-line);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px hsl(var(--foreground) / .045);
+}
+.at-page :is(.at-metrics, .at-contact-section){
+  background: var(--portal-soft); border-color: var(--portal-line);
+}
+.at-page :is(.at-metrics, .at-contact-section, .at-track-section, .at-report-filters){
+  border-radius: var(--radius);
+}
+.at-page :is(.at-service-list, .at-service-card, .at-help-shortcut, .at-help-card-foot, .at-metric-row, .at-metric, .at-report-period, .at-rights-section, .at-law-list, .at-law-item){
+  border-color: var(--portal-line);
+}
+.at-page .at-service-list { border: 0; display: grid; gap: 1rem; }
+.at-page .at-service-card { border: 1px solid var(--portal-line); border-radius: var(--radius); background: var(--portal-surface); }
+.at-page :is(.at-service-card:hover, .at-service-primary:hover) { background: hsl(var(--primary) / .04); border-color: hsl(var(--primary) / .4); }
+.at-page :is(.at-service-primary, .at-head-icon, .at-shortcut-light, .at-report-icon, .at-dialog-mark){ background: hsl(var(--primary) / .08); color: var(--portal-primary); }
+.at-page .at-shortcut-icon { background: var(--portal-primary); color: hsl(var(--primary-foreground)); }
+.at-page :is(.at-service-chips span, .at-report-filters, .at-notice, .at-final-reminder, .at-lookup-result, .at-dialog-close){
+  background: var(--portal-soft); border-color: var(--portal-line); color: var(--portal-ink);
+}
+.at-page :is(.at-notice, .at-final-reminder){ border-left-color: var(--portal-primary); }
+.at-page :is(.at-data-stamp, .at-live-dot){ background: var(--portal-primary); color: hsl(var(--primary-foreground)); }
+.at-page .at-data-stamp{ border-radius: 999px; font-size: .6875rem; padding: .35rem .7rem; letter-spacing: .04em; }
+
+.at-page :is(.at-button, .at-service-action, .at-download-actions button, .at-contact-actions a){
+  border-radius: calc(var(--radius) - 2px); min-height: 44px; padding-inline: 1rem; font-size: .875rem; font-weight: 600;
+}
+.at-page :is(.at-button-warm, .at-button-primary, .at-dialog-done, .at-contact-actions a){
+  background: var(--public-action-gradient); color: white !important;
+}
+.at-page :is(.at-button-warm:hover, .at-dialog-done:hover, .at-contact-actions a:hover){
+  background: var(--public-action-gradient);
+}
+.at-page :is(.at-service-action, .at-download-actions button) { background: var(--portal-surface); border-color: var(--portal-line); color: var(--portal-primary); }
+.at-page :is(.at-service-action:hover, .at-download-actions button:hover) { background: var(--portal-soft); color: var(--portal-primary) !important; border-color: hsl(var(--primary) / .4); }
+.at-page :is(.at-select-wrap select, .at-track-input-row input){
+  background: var(--portal-surface); color: var(--portal-ink); border-color: var(--portal-line); min-height: 44px; font-size: .875rem; border-radius: calc(var(--radius) - 4px);
+}
+.at-page .at-select-wrap svg { top: 15px; color: var(--portal-muted); }
+.at-page .at-track-input-row { gap: 8px; }
+.at-page .at-track-input-row button { background: var(--portal-primary); border-radius: calc(var(--radius) - 4px); font-size: .875rem; }
+.at-page :focus-visible{ outline: 3px solid hsl(var(--primary) / .55); outline-offset: 3px; }
+
+.at-page :is(.at-topline, .at-track-section, .at-footer){
+  background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+}
+.at-page .at-track-info h2 { color: hsl(var(--primary-foreground)); }
+.at-page .at-track-info .at-eyebrow { color: hsl(var(--primary-foreground) / .8); }
+.at-page .at-hero-reassurance svg { color: var(--portal-primary); }
+.at-page .at-footer > a { color: hsl(var(--primary-foreground)); }
+.at-page .at-nav a:hover,
+.at-page .at-law-item a:hover { color: var(--portal-primary); }
+.at-page .at-help-card h2 { margin-bottom: .65rem; }
+
+@media (max-width: 800px) {
+  .at-page .at-nav { background: var(--portal-surface); border-color: var(--portal-line); }
+}
+@media (max-width: 650px) {
+  .at-page .at-hero h1{ font-size: 2.65rem; }
+  .at-page .at-metrics-heading { flex-wrap: wrap; }
+  .at-page .at-metrics-period { padding-top: 0; }
+  .at-page .at-help-card h2 { font-size: 1.4rem; }
+  .at-page .at-contact-details { grid-template-columns: 1fr; }
+}
+
+/* Integration with the shared site header, configured services and real lookup. */
+.at-page .at-page-nav {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.at-page .at-page-nav a { color: var(--portal-primary); text-decoration: none; }
+.at-page .at-page-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.at-page :is(#servicos, #acompanhar, #relatorios, #prazos, #at-contato, .at-service-card) { scroll-margin-top: 150px; }
+.at-page .at-availability { margin-top: 10px; font-size: .8125rem; font-weight: 600; color: var(--portal-primary); }
+.at-page .at-config-alert { border: 1px solid hsl(var(--destructive) / .3); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; background: hsl(var(--destructive) / .05); }
+.at-page .at-config-alert p { margin: 0 0 12px; color: var(--portal-ink); }
+.at-page button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+.at-page .at-metric .at-metric-unavailable { margin-top: 10px; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--portal-muted); }
+.at-page .at-report-disclaimer a { color: var(--portal-primary); }
+.at-page .at-report-disclaimer svg { display: inline; vertical-align: middle; }
+.at-page .at-track-section { background: #0f172a; color: #f8fafc; }
+.at-page .at-track-info h2 { color: #f8fafc; }
+.at-page .at-track-info .at-eyebrow { color: #cbd5e1; }
+.at-page-accessibility.at-page-accessibility { top: 14rem; }
+.at-form-accessibility.at-form-accessibility { top: 20rem; }
+@media (max-width: 650px) {
+  .at-page .at-page-nav { justify-content: flex-start; padding-inline: 32px; gap: 10px 18px; }
+  .at-page .at-service-action { white-space: normal; text-align: center; }
+  .at-page .at-hero h1 { max-width: calc(100% - 32px); }
+  .at-page .at-hero-copy > .at-eyebrow { padding-left: 32px; }
+  .at-page-accessibility.at-page-accessibility { top: 19rem; }
+  .at-form-accessibility.at-form-accessibility { top: 12rem; }
+}
+@media (min-width: 651px) and (max-width: 800px) {
+  .at-form-accessibility.at-form-accessibility { top: 10.5rem; }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .at-form-accessibility.at-form-accessibility { top: 14.25rem; }
+}
+@media (min-width: 1312px) {
+  .at-page .at-page-nav { padding-inline: 16px; }
+}
+
+/* Public palette alignment; keeps the existing service layout intact. */
+.at-page {
+  --at-navy: #252525;
+  --at-blue: #0B663C;
+  --at-blue-mid: #169E58;
+  --at-coral: #F04E24;
+  --at-paper: hsl(var(--background));
+  --at-sand: hsl(var(--muted));
+}
+.at-page :is(.at-topline, .at-track-section, .at-footer) {
+  background: var(--public-action-gradient);
+}
+.at-page .at-hero {
+  background: linear-gradient(118deg, hsl(var(--primary) / .09), hsl(var(--background)) 62%);
+}
+.at-page .at-hero h1,
+.at-page :is(.at-section-heading h2, .at-track-info h2, .at-metrics h2, .at-rights-intro h2, .at-contact-main h2) {
+  color: var(--portal-ink);
+}
+.at-page .at-hero h1 em { color: var(--portal-primary); }
+.at-page :is(.at-button-warm, .at-button-primary, .at-dialog-done, .at-contact-actions a) {
+  background: var(--public-action-gradient);
+}
+.at-page :is(.at-button-warm:hover, .at-dialog-done:hover, .at-contact-actions a:hover) {
+  background: #0B663C;
+}
+.at-page :is(.at-service-action:hover, .at-track-input-row button) {
+  background: #0B663C;
+}
+.at-page .at-service-action:hover { border-color: #0B663C; }
+.at-page :is(.at-head-icon, .at-shortcut-light, .at-report-icon, .at-dialog-mark) {
+  background: hsl(var(--primary) / .09);
+  color: var(--portal-primary);
+}
+.at-page .at-shortcut-icon { background: #0B663C; color: white; }
+.at-page .at-data-stamp { background: #0B663C; }
+.at-page .at-service-number,
+.at-page .at-law-index,
+.at-page .at-dept-note svg,
+.at-page .at-contact-details > div > svg { color: #F04E24; }
+.at-page .at-report-tag { color: var(--portal-primary); }
+.at-page .at-track-info :is(h2, p, .at-eyebrow) { color: white; }
+.at-page :focus-visible {
+  outline-color: #169E58;
+}
+
+.dark .at-page {
+  --at-paper: hsl(var(--background));
+  --at-ink: hsl(var(--foreground));
+  --at-muted: hsl(var(--muted-foreground));
+}
+.dark .at-page :is(.at-help-card, .at-report-card, .at-dialog, .at-service-card, .at-contact-section, .at-metrics, .at-home-promise) {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+.dark .at-page :is(.at-service-copy h3, .at-help-card h2, .at-report-card h3, .at-law-item h3, .at-contact-details strong, .at-final-reminder strong, .at-metric strong, .at-page-nav a) {
+  color: hsl(var(--foreground));
+}
+.dark .at-page :is(.at-service-copy p, .at-help-card > p, .at-section-heading > p, .at-contact-main > p:not(.at-eyebrow), .at-contact-details span, .at-law-item p, .at-report-card > p, .at-metrics-caption, .at-metric > span, .at-metric > small) {
+  color: hsl(var(--muted-foreground));
+}
+.dark .at-page :is(.at-service-chips span, .at-report-period, .at-notice, .at-final-reminder, .at-lookup-result, .at-report-filters, .at-contact-section) {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+.dark .at-page :is(.at-select-wrap select, .at-track-input-row input) {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+.dark .at-page .at-track-section { background: var(--public-action-gradient); }

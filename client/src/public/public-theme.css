@@ -1,0 +1,63 @@
+/* Public portal-only palette. Admin pages continue inheriting the application theme. */
+.public-portal {
+  --public-hero-gradient: linear-gradient(110deg, #252525 0%, #252525 42%, #167F84 56%, color-mix(in srgb, #9CCB32 30%, #0B663C) 63%, #0B663C 78%, #0B663C 100%);
+  --public-action-gradient: linear-gradient(110deg, #0B663C, color-mix(in srgb, #169E58 85%, black));
+  --primary: 151 81% 22%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 147 75% 35%;
+  --background: 105 22% 98%;
+  --foreground: 0 0% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 15%;
+  --muted: 110 17% 94%;
+  --muted-foreground: 150 8% 38%;
+  --secondary: 124 24% 92%;
+  --secondary-foreground: 151 81% 19%;
+  --accent: 124 24% 92%;
+  --accent-foreground: 151 81% 19%;
+  --border: 120 12% 84%;
+  --input: 120 12% 82%;
+  --radius: .75rem;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+
+.public-portal.min-h-screen {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+
+.dark .public-portal,
+.public-portal.dark {
+  --primary: 145 75% 42%;
+  --primary-foreground: 0 0% 15%;
+  --ring: 145 75% 52%;
+  --background: 155 20% 9%;
+  --foreground: 90 16% 94%;
+  --card: 155 17% 13%;
+  --card-foreground: 90 16% 94%;
+  --popover: 155 17% 13%;
+  --popover-foreground: 90 16% 94%;
+  --muted: 155 14% 18%;
+  --muted-foreground: 120 10% 70%;
+  --secondary: 153 24% 19%;
+  --secondary-foreground: 120 20% 92%;
+  --accent: 153 24% 19%;
+  --accent-foreground: 120 20% 92%;
+  --border: 153 15% 26%;
+  --input: 153 15% 29%;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+}
+
+.public-portal :focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+.public-portal .contact-surface :is(input, select, textarea) {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793987100994,
+      "tag": "0000_emendas_foundation_review",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Painel do Vereador",
+  "short_name": "Painel",
+  "description": "Consulta de pautas e acompanhamento individual das sessões legislativas.",
+  "lang": "pt-BR",
+  "start_url": "/gestao-sessoes/painel-vereador",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "/session-panel-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

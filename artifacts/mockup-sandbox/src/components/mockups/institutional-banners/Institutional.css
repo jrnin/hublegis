@@ -1,0 +1,460 @@
+.institutional-section {
+  --inst-ink: #193b4d;
+  --inst-deep: #12394b;
+  --inst-teal: #347c7a;
+  --inst-muted: #62777c;
+  --inst-paper: #f2f5f1;
+  --inst-line: #d8e2dc;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 35px 30px 23px;
+  background:
+    radial-gradient(ellipse at 94% 0%, rgba(199, 217, 197, .36), transparent 35%),
+    var(--inst-paper);
+  color: var(--inst-ink);
+  font-family: inherit;
+}
+
+.institutional-section *,
+.institutional-section *::before,
+.institutional-section *::after {
+  box-sizing: border-box;
+}
+
+.institutional-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.institutional-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 21px;
+}
+
+.institutional-kicker,
+.institutional-eyebrow {
+  display: block;
+  color: var(--inst-teal);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.institutional-heading h2 {
+  margin: 5px 0 0;
+  color: var(--inst-deep);
+  font-size: clamp(22px, 2.7vw, 29px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.institutional-heading > p {
+  max-width: 295px;
+  margin: 0 1px 2px 0;
+  color: var(--inst-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.institutional-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.institutional-card {
+  position: relative;
+  display: flex;
+  min-height: 151px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px 17px 14px;
+  border: 1px solid var(--inst-line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .82);
+  color: var(--inst-ink);
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.institutional-card:hover {
+  transform: translateY(-3px);
+  border-color: #a6c2b8;
+  background: #fff;
+}
+
+.institutional-card-index {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: #a2b1ad;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+
+.institutional-card-art {
+  display: flex;
+  width: 100%;
+  height: 61px;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 0 9px;
+  color: var(--inst-teal);
+}
+
+.institutional-card-ombudsman .institutional-card-art {
+  width: 47px;
+  height: 47px;
+  justify-content: center;
+  margin: 0 0 13px;
+  border-radius: 50%;
+  background: #e7f0e9;
+}
+
+.institutional-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.institutional-logo-radar {
+  width: 201px;
+  max-height: 58px;
+}
+
+.institutional-logo-tce {
+  width: 213px;
+  max-height: 58px;
+}
+
+.institutional-card-copy {
+  display: block;
+  margin-top: auto;
+}
+
+.institutional-card-title {
+  display: block;
+  max-width: 245px;
+  color: var(--inst-deep);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.institutional-card-description {
+  display: block;
+  margin-top: 4px;
+  color: var(--inst-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.institutional-card-arrow {
+  position: absolute;
+  right: 15px;
+  bottom: 16px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid #dce6e0;
+  border-radius: 50%;
+  color: var(--inst-teal);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.institutional-card:hover .institutional-card-arrow {
+  background: var(--inst-teal);
+  color: #fff;
+}
+
+.institutional-secondary {
+  display: grid;
+  grid-template-columns: 1.02fr 1.18fr 1fr;
+  gap: 0;
+  margin-top: 16px;
+  border: 1px solid var(--inst-line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .62);
+}
+
+.institutional-social,
+.institutional-session,
+.institutional-transparency {
+  min-width: 0;
+  padding: 15px 17px;
+}
+
+.institutional-social {
+  border-right: 1px solid var(--inst-line);
+}
+
+.institutional-secondary-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.institutional-section-mark {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f0e9;
+  color: var(--inst-teal);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+}
+
+.institutional-secondary-heading h3 {
+  margin: 2px 0 0;
+  color: var(--inst-deep);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.institutional-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 13px 0 0 39px;
+}
+
+.institutional-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #385a63;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.institutional-social-link:hover {
+  color: var(--inst-teal);
+}
+
+.institutional-social-mark {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 5px;
+  background: #e8eeeb;
+  color: var(--inst-deep);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.institutional-mark-instagram {
+  border: 1px solid #d8b1a0;
+  color: #a45948;
+}
+
+.institutional-mark-facebook {
+  color: #385e77;
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.institutional-session,
+.institutional-transparency {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--inst-ink);
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.institutional-session {
+  border-right: 1px solid var(--inst-line);
+}
+
+.institutional-session:hover,
+.institutional-transparency:hover {
+  background: #f8faf7;
+}
+
+.institutional-session-icon,
+.institutional-transparency-icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f0e9;
+  color: var(--inst-teal);
+}
+
+.institutional-session-copy,
+.institutional-transparency-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.institutional-session-copy strong,
+.institutional-transparency-copy strong {
+  margin-top: 2px;
+  color: var(--inst-deep);
+  font-size: 13px;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.institutional-session-copy > span:last-child {
+  margin-top: 4px;
+  color: var(--inst-muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.institutional-session-arrow,
+.institutional-transparency-arrow {
+  flex: 0 0 auto;
+  color: #78918d;
+}
+
+.institutional-footnote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 11px 1px 0;
+  color: #798b88;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.institutional-section a:focus-visible {
+  outline: 3px solid #b18142;
+  outline-offset: 3px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .institutional-section {
+    padding: 28px 20px 22px;
+  }
+
+  .institutional-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+  }
+
+  .institutional-heading > p {
+    max-width: 420px;
+  }
+
+  .institutional-cards {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .institutional-card {
+    min-height: 112px;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+  }
+
+  .institutional-card-art,
+  .institutional-card-ombudsman .institutional-card-art {
+    width: 81px;
+    height: 58px;
+    flex: 0 0 81px;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .institutional-card-ombudsman .institutional-card-art {
+    width: 48px;
+    flex-basis: 48px;
+    height: 48px;
+  }
+
+  .institutional-logo-radar,
+  .institutional-logo-tce {
+    width: 100%;
+    max-height: 48px;
+    object-position: center;
+  }
+
+  .institutional-card-copy {
+    margin-top: 0;
+    padding-right: 24px;
+  }
+
+  .institutional-card-title {
+    font-size: 14px;
+  }
+
+  .institutional-card-arrow {
+    right: 14px;
+    bottom: auto;
+  }
+
+  .institutional-secondary {
+    grid-template-columns: 1fr;
+    margin-top: 12px;
+  }
+
+  .institutional-social,
+  .institutional-session,
+  .institutional-transparency {
+    padding: 14px 16px;
+  }
+
+  .institutional-social,
+  .institutional-session {
+    border-right: 0;
+    border-bottom: 1px solid var(--inst-line);
+  }
+}
+
+@media (max-width: 420px) {
+  .institutional-section {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .institutional-heading h2 {
+    font-size: 24px;
+  }
+
+  .institutional-card {
+    gap: 10px;
+  }
+
+  .institutional-card-art {
+    flex-basis: 69px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .institutional-section *,
+  .institutional-section *::before,
+  .institutional-section *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

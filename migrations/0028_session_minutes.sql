@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS session_minutes_versions (
+  id serial PRIMARY KEY,
+  event_id integer NOT NULL REFERENCES events(id) ON DELETE RESTRICT,
+  version integer NOT NULL CHECK (version > 0),
+  revision integer NOT NULL DEFAULT 1 CHECK (revision > 0),
+  request_id uuid NOT NULL UNIQUE,
+  request_payload jsonb NOT NULL,
+  status varchar(16) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','review','approved','signed','published')),
+  body text NOT NULL,
+  snapshot jsonb NOT NULL,
+  content_hash varchar(64) NOT NULL,
+  reason text NOT NULL DEFAULT '',
+  created_by varchar NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+  created_name text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  approved_by varchar REFERENCES users(id) ON DELETE RESTRICT,
+  approved_name text,
+  approved_at timestamptz,
+  signed_by varchar REFERENCES users(id) ON DELETE RESTRICT,
+  signed_name text,
+  signed_at timestamptz,
+  signed_hash varchar(64),
+  published_at timestamptz,
+  document_id integer REFERENCES documents(id) ON DELETE RESTRICT,
+  report_document_id integer REFERENCES documents(id) ON DELETE RESTRICT,
+  history jsonb NOT NULL DEFAULT '[]'::jsonb,
+  CONSTRAINT session_minutes_event_version_key UNIQUE(event_id,version),
+  CONSTRAINT session_minutes_approval_check CHECK (status NOT IN ('approved','signed','published') OR (approved_by IS NOT NULL AND approved_at IS NOT NULL)),
+  CONSTRAINT session_minutes_signature_check CHECK (status NOT IN ('signed','published') OR (signed_by IS NOT NULL AND signed_at IS NOT NULL AND signed_hash IS NOT NULL AND signed_hash=content_hash)),
+  CONSTRAINT session_minutes_publication_check CHECK (status <> 'published' OR (document_id IS NOT NULL AND report_document_id IS NOT NULL AND published_at IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS session_minutes_heads (
+  event_id integer PRIMARY KEY REFERENCES events(id) ON DELETE RESTRICT,
+  version integer NOT NULL CHECK (version>0),
+  revision integer NOT NULL DEFAULT 1 CHECK (revision>0)
+);

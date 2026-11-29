@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "incremental": false
+  },
+  "include": [
+    "../server/ouvidoriaEsic/*.test.ts",
+    "../server/ouvidoriaEsic/publicAttachmentStorage.ts",
+    "./test-ouvidoria-e2e.ts"
+  ],
+  "exclude": []
+}

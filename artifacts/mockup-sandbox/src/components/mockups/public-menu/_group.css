@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215 16% 47%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222 47% 11%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --ring: 215 20.2% 65.1%;
+  --radius: 0.75rem;
+
+  /* Status colors */
+  --status-open: 142 76% 36%;
+  --status-in-progress: 217 91% 60%;
+  --status-completed: 142 76% 36%;
+  --status-canceled: 0 84% 60%;
+}
+
+.dark {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 217 33% 17%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 215 20.2% 65.1%;
+  --radius: 0.75rem;
+}
+body { font-family: Inter, sans-serif; }
+
+.reference-page {
+  position: relative;
+  min-height: 100dvh;
+  color: #202a38;
+  background: #fff;
+}
+
+.reference-menu {
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+}
+
+.reference-menu__header {
+  display: flex;
+  min-height: 73px;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #e2e6eb;
+  padding: 16px 28px;
+}
+
+.reference-menu__marker {
+  width: 5px;
+  height: 25px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #2459c4;
+}
+
+.reference-menu__header h2 {
+  margin: 0;
+  color: #202a38;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.reference-menu__body {
+  display: grid;
+  min-height: calc(100dvh - 73px);
+  grid-template-columns: minmax(220px, 30.4%) minmax(0, 1fr);
+}
+
+.reference-menu__categories {
+  border-right: 1px solid #e2e6eb;
+  background: #f8fafc;
+  padding: 19px 16px;
+}
+
+.reference-menu__category {
+  display: flex;
+  width: 100%;
+  min-height: 67px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  background: transparent;
+  padding: 12px 15px;
+  color: #536071;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.reference-menu__category + .reference-menu__category { margin-top: 7px; }
+.reference-menu__category:hover { color: #294d87; background: rgba(255,255,255,.62); }
+.reference-menu__category.is-selected {
+  border-color: #e0e5eb;
+  background: #fff;
+  color: #2d4c82;
+  box-shadow: 0 1px 2px rgba(24, 39, 61, .06);
+}
+.reference-menu__category:focus-visible,
+.reference-menu__link:focus-visible,
+.reference-page__switcher button:focus-visible {
+  outline: 2px solid #2b5fce;
+  outline-offset: 2px;
+}
+
+.reference-menu__count {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e9eef4;
+  color: #506071;
+  font-size: 13px;
+}
+.is-selected .reference-menu__count { background: #e1ebff; color: #2451a5; }
+
+.reference-menu__items {
+  min-width: 0;
+  padding: 27px 25px;
+}
+.reference-menu__items h3 {
+  margin: 0;
+  border-bottom: 1px solid #e8ebef;
+  padding: 0 0 15px;
+  color: #202a38;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.reference-menu__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 34px;
+  padding: 18px 15px 0;
+}
+.reference-menu__link {
+  display: flex;
+  min-width: 0;
+  min-height: 90px;
+  align-items: center;
+  gap: 15px;
+  border-radius: 12px;
+  padding: 10px 0;
+  color: #202a38;
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+.reference-menu__link:hover { background: #f8fafc; }
+.reference-menu__icon {
+  display: inline-flex;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #eff5ff;
+  color: #2559c4;
+}
+.reference-menu__label {
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.reference-menu__chevron { flex: 0 0 auto; color: #9aa5b3; }
+
+.reference-page__switcher {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  gap: 4px;
+  border: 1px solid #e2e6eb;
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  padding: 3px;
+  box-shadow: 0 3px 12px rgba(25,45,73,.08);
+}
+.reference-page__switcher button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 7px 10px;
+  color: #617084;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+.reference-page__switcher button[aria-pressed="true"] { background: #edf3ff; color: #224b9b; }
+
+@media (max-width: 640px) {
+  .reference-menu__header { min-height: 66px; padding: 13px 17px; }
+  .reference-menu__header h2 { font-size: 16px; }
+  .reference-menu__body { min-height: calc(100dvh - 66px); grid-template-columns: minmax(0, 1fr); }
+  .reference-menu__categories { border-right: 0; border-bottom: 1px solid #e2e6eb; padding: 12px; }
+  .reference-menu__categories [role="tablist"] { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+  .reference-menu__category { min-width: 210px; min-height: 56px; padding: 9px 12px; }
+  .reference-menu__category + .reference-menu__category { margin-top: 0; }
+  .reference-menu__items { padding: 18px 14px; }
+  .reference-menu__links { grid-template-columns: minmax(0, 1fr); padding: 9px 3px 0; }
+  .reference-menu__link { min-height: 66px; gap: 12px; }
+  .reference-menu__icon { width: 44px; height: 44px; border-radius: 13px; }
+  .reference-page__switcher { right: 10px; bottom: 10px; }
+  .reference-page__switcher button { padding: 6px 8px; font-size: 10px; }
+}

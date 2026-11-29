@@ -1,0 +1,2481 @@
+{
+  "id": "d206188d-86fa-4165-bb45-6c94bbccf1a5",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.emendas_allocations": {
+      "name": "emendas_allocations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_organization_id": {
+          "name": "amendment_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "beneficiary_organization_id": {
+          "name": "beneficiary_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "beneficiary_id": {
+          "name": "beneficiary_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amount_minor_units": {
+          "name": "amount_minor_units",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "currency": {
+          "name": "currency",
+          "type": "varchar(3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fraction_digits": {
+          "name": "fraction_digits",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_allocation_amendment_ix": {
+          "name": "em_allocation_amendment_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_allocation_beneficiary_ix": {
+          "name": "em_allocation_beneficiary_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "beneficiary_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "beneficiary_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_allocation_org_fk": {
+          "name": "em_allocation_org_fk",
+          "tableFrom": "emendas_allocations",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_allocation_amendment_fk": {
+          "name": "em_allocation_amendment_fk",
+          "tableFrom": "emendas_allocations",
+          "tableTo": "emendas_amendments",
+          "columnsFrom": [
+            "municipality_id",
+            "amendment_organization_id",
+            "amendment_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_allocation_beneficiary_fk": {
+          "name": "em_allocation_beneficiary_fk",
+          "tableFrom": "emendas_allocations",
+          "tableTo": "emendas_beneficiaries",
+          "columnsFrom": [
+            "municipality_id",
+            "beneficiary_organization_id",
+            "beneficiary_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_allocation_scope_uq": {
+          "name": "em_allocation_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "id",
+            "currency",
+            "fraction_digits"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_allocation_money_ck": {
+          "name": "em_allocation_money_ck",
+          "value": "\"emendas_allocations\".\"amount_minor_units\" between -9007199254740991 and 9007199254740991 and \"emendas_allocations\".\"fraction_digits\" between 0 and 9 and \"emendas_allocations\".\"currency\" ~ '^[A-Z]{3}$'"
+        },
+        "em_allocation_description_ck": {
+          "name": "em_allocation_description_ck",
+          "value": "length(trim(\"emendas_allocations\".\"description\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_amendment_authors": {
+      "name": "emendas_amendment_authors",
+      "schema": "",
+      "columns": {
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_organization_id": {
+          "name": "amendment_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_organization_id": {
+          "name": "author_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_id": {
+          "name": "author_id",
+          "type": "varchar(256)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_authorship_author_ix": {
+          "name": "em_authorship_author_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "author_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "author_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_authorship_amendment_ix": {
+          "name": "em_authorship_amendment_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_authorship_amendment_fk": {
+          "name": "em_authorship_amendment_fk",
+          "tableFrom": "emendas_amendment_authors",
+          "tableTo": "emendas_amendments",
+          "columnsFrom": [
+            "municipality_id",
+            "amendment_organization_id",
+            "amendment_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_authorship_author_fk": {
+          "name": "em_authorship_author_fk",
+          "tableFrom": "emendas_amendment_authors",
+          "tableTo": "emendas_authors",
+          "columnsFrom": [
+            "municipality_id",
+            "author_organization_id",
+            "author_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {
+        "em_authorship_pk": {
+          "name": "em_authorship_pk",
+          "columns": [
+            "amendment_id",
+            "author_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.emendas_amendment_revisions": {
+      "name": "emendas_amendment_revisions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "varchar(256)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_revision_amendment_ix": {
+          "name": "em_revision_amendment_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "version",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_revision_actor_ix": {
+          "name": "em_revision_actor_ix",
+          "columns": [
+            {
+              "expression": "actor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "emendas_amendment_revisions_actor_id_users_id_fk": {
+          "name": "emendas_amendment_revisions_actor_id_users_id_fk",
+          "tableFrom": "emendas_amendment_revisions",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_revision_amendment_fk": {
+          "name": "em_revision_amendment_fk",
+          "tableFrom": "emendas_amendment_revisions",
+          "tableTo": "emendas_amendments",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id",
+            "amendment_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_revision_version_uq": {
+          "name": "em_revision_version_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "amendment_id",
+            "version"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_revision_version_ck": {
+          "name": "em_revision_version_ck",
+          "value": "\"emendas_amendment_revisions\".\"version\" between 1 and 9007199254740991"
+        },
+        "em_revision_snapshot_ck": {
+          "name": "em_revision_snapshot_ck",
+          "value": "jsonb_typeof(\"emendas_amendment_revisions\".\"snapshot\") = 'object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_amendments": {
+      "name": "emendas_amendments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "exercise_year": {
+          "name": "exercise_year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "number": {
+          "name": "number",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_amendment_list_ix": {
+          "name": "em_amendment_list_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "exercise_year",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_amendment_exercise_ix": {
+          "name": "em_amendment_exercise_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "exercise_year",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_amendment_org_fk": {
+          "name": "em_amendment_org_fk",
+          "tableFrom": "emendas_amendments",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_amendment_year_fk": {
+          "name": "em_amendment_year_fk",
+          "tableFrom": "emendas_amendments",
+          "tableTo": "emendas_exercises",
+          "columnsFrom": [
+            "municipality_id",
+            "exercise_year"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "year"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_amendment_scope_uq": {
+          "name": "em_amendment_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ]
+        },
+        "em_amendment_number_uq": {
+          "name": "em_amendment_number_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "exercise_year",
+            "number"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_amendment_number_ck": {
+          "name": "em_amendment_number_ck",
+          "value": "length(trim(\"emendas_amendments\".\"number\")) > 0"
+        },
+        "em_amendment_year_ck": {
+          "name": "em_amendment_year_ck",
+          "value": "\"emendas_amendments\".\"exercise_year\" between 1 and 9999"
+        },
+        "em_amendment_version_ck": {
+          "name": "em_amendment_version_ck",
+          "value": "\"emendas_amendments\".\"version\" between 1 and 9007199254740991"
+        },
+        "em_amendment_state_ck": {
+          "name": "em_amendment_state_ck",
+          "value": "\"emendas_amendments\".\"status\" in ('elaboration','proposition','approval','forwarding','technical_analysis','technical_impediment','reallocation','execution','completion')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_audit_events": {
+      "name": "emendas_audit_events",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "varchar(256)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resource_type": {
+          "name": "resource_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resource_id": {
+          "name": "resource_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_audit_resource_ix": {
+          "name": "em_audit_resource_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "resource_type",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "resource_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_audit_actor_ix": {
+          "name": "em_audit_actor_ix",
+          "columns": [
+            {
+              "expression": "actor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_audit_correlation_ix": {
+          "name": "em_audit_correlation_ix",
+          "columns": [
+            {
+              "expression": "correlation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "emendas_audit_events_actor_id_users_id_fk": {
+          "name": "emendas_audit_events_actor_id_users_id_fk",
+          "tableFrom": "emendas_audit_events",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_audit_org_fk": {
+          "name": "em_audit_org_fk",
+          "tableFrom": "emendas_audit_events",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "em_audit_version_ck": {
+          "name": "em_audit_version_ck",
+          "value": "\"emendas_audit_events\".\"version\" between 1 and 9007199254740991"
+        },
+        "em_audit_fields_ck": {
+          "name": "em_audit_fields_ck",
+          "value": "length(trim(\"emendas_audit_events\".\"action\")) between 1 and 500 and length(trim(\"emendas_audit_events\".\"resource_type\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_authors": {
+      "name": "emendas_authors",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "varchar(256)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "em_author_org_fk": {
+          "name": "em_author_org_fk",
+          "tableFrom": "emendas_authors",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_author_scope_uq": {
+          "name": "em_author_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_author_name_ck": {
+          "name": "em_author_name_ck",
+          "value": "length(trim(\"emendas_authors\".\"display_name\")) between 1 and 500"
+        },
+        "em_author_id_ck": {
+          "name": "em_author_id_ck",
+          "value": "length(trim(\"emendas_authors\".\"id\")) > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_beneficiaries": {
+      "name": "emendas_beneficiaries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_reference": {
+          "name": "external_reference",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "em_beneficiary_org_fk": {
+          "name": "em_beneficiary_org_fk",
+          "tableFrom": "emendas_beneficiaries",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_beneficiary_scope_uq": {
+          "name": "em_beneficiary_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_beneficiary_kind_ck": {
+          "name": "em_beneficiary_kind_ck",
+          "value": "\"emendas_beneficiaries\".\"kind\" in ('individual','legal_entity','other')"
+        },
+        "em_beneficiary_name_ck": {
+          "name": "em_beneficiary_name_ck",
+          "value": "length(trim(\"emendas_beneficiaries\".\"display_name\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_document_references": {
+      "name": "emendas_document_references",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "document_organization_id": {
+          "name": "document_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "document_id": {
+          "name": "document_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_organization_id": {
+          "name": "amendment_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_docref_document_ix": {
+          "name": "em_docref_document_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "document_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "document_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_docref_amendment_ix": {
+          "name": "em_docref_amendment_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_docref_document_fk": {
+          "name": "em_docref_document_fk",
+          "tableFrom": "emendas_document_references",
+          "tableTo": "emendas_documents",
+          "columnsFrom": [
+            "municipality_id",
+            "document_organization_id",
+            "document_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_docref_amendment_fk": {
+          "name": "em_docref_amendment_fk",
+          "tableFrom": "emendas_document_references",
+          "tableTo": "emendas_amendments",
+          "columnsFrom": [
+            "municipality_id",
+            "amendment_organization_id",
+            "amendment_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_document_reference_uq": {
+          "name": "em_document_reference_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "document_id",
+            "amendment_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.emendas_documents": {
+      "name": "emendas_documents",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "file_name": {
+          "name": "file_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "media_type": {
+          "name": "media_type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "size_bytes": {
+          "name": "size_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "classification": {
+          "name": "classification",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "em_document_org_fk": {
+          "name": "em_document_org_fk",
+          "tableFrom": "emendas_documents",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_document_scope_uq": {
+          "name": "em_document_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_document_size_ck": {
+          "name": "em_document_size_ck",
+          "value": "\"emendas_documents\".\"size_bytes\" between 0 and 9007199254740991"
+        },
+        "em_document_hash_ck": {
+          "name": "em_document_hash_ck",
+          "value": "\"emendas_documents\".\"sha256\" ~ '^[a-f0-9]{64}$'"
+        },
+        "em_document_fields_ck": {
+          "name": "em_document_fields_ck",
+          "value": "length(trim(\"emendas_documents\".\"file_name\")) between 1 and 500 and length(trim(\"emendas_documents\".\"media_type\")) > 0 and length(trim(\"emendas_documents\".\"classification\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_domain_events": {
+      "name": "emendas_domain_events",
+      "schema": "",
+      "columns": {
+        "event_id": {
+          "name": "event_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_organization_id": {
+          "name": "source_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "destination_organization_id": {
+          "name": "destination_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "correlation_id": {
+          "name": "correlation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload": {
+          "name": "payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "classification": {
+          "name": "classification",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_event_source_ix": {
+          "name": "em_event_source_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_event_destination_ix": {
+          "name": "em_event_destination_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "destination_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_event_correlation_ix": {
+          "name": "em_event_correlation_ix",
+          "columns": [
+            {
+              "expression": "correlation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_event_source_fk": {
+          "name": "em_event_source_fk",
+          "tableFrom": "emendas_domain_events",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "source_organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_event_destination_fk": {
+          "name": "em_event_destination_fk",
+          "tableFrom": "emendas_domain_events",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "destination_organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "em_event_version_ck": {
+          "name": "em_event_version_ck",
+          "value": "\"emendas_domain_events\".\"version\" between 1 and 9007199254740991"
+        },
+        "em_event_payload_ck": {
+          "name": "em_event_payload_ck",
+          "value": "jsonb_typeof(\"emendas_domain_events\".\"payload\") = 'object'"
+        },
+        "em_event_fields_ck": {
+          "name": "em_event_fields_ck",
+          "value": "length(trim(\"emendas_domain_events\".\"type\")) between 1 and 500 and length(trim(\"emendas_domain_events\".\"classification\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_executions": {
+      "name": "emendas_executions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_organization_id": {
+          "name": "amendment_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "allocation_organization_id": {
+          "name": "allocation_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "allocation_id": {
+          "name": "allocation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage": {
+          "name": "stage",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amount_minor_units": {
+          "name": "amount_minor_units",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "currency": {
+          "name": "currency",
+          "type": "varchar(3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fraction_digits": {
+          "name": "fraction_digits",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_reference": {
+          "name": "external_reference",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "em_execution_allocation_ix": {
+          "name": "em_execution_allocation_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "allocation_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "allocation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_execution_owner_ix": {
+          "name": "em_execution_owner_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_execution_org_fk": {
+          "name": "em_execution_org_fk",
+          "tableFrom": "emendas_executions",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_execution_allocation_fk": {
+          "name": "em_execution_allocation_fk",
+          "tableFrom": "emendas_executions",
+          "tableTo": "emendas_allocations",
+          "columnsFrom": [
+            "municipality_id",
+            "allocation_organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "allocation_id",
+            "currency",
+            "fraction_digits"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "id",
+            "currency",
+            "fraction_digits"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "em_execution_money_ck": {
+          "name": "em_execution_money_ck",
+          "value": "\"emendas_executions\".\"amount_minor_units\" between -9007199254740991 and 9007199254740991 and \"emendas_executions\".\"fraction_digits\" between 0 and 9 and \"emendas_executions\".\"currency\" ~ '^[A-Z]{3}$'"
+        },
+        "em_execution_stage_ck": {
+          "name": "em_execution_stage_ck",
+          "value": "length(trim(\"emendas_executions\".\"stage\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_exercises": {
+      "name": "emendas_exercises",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "year": {
+          "name": "year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "emendas_exercises_municipality_id_emendas_municipalities_id_fk": {
+          "name": "emendas_exercises_municipality_id_emendas_municipalities_id_fk",
+          "tableFrom": "emendas_exercises",
+          "tableTo": "emendas_municipalities",
+          "columnsFrom": [
+            "municipality_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_exercise_year_uq": {
+          "name": "em_exercise_year_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "year"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_exercise_year_ck": {
+          "name": "em_exercise_year_ck",
+          "value": "\"emendas_exercises\".\"year\" between 1 and 9999"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_impediments": {
+      "name": "emendas_impediments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_organization_id": {
+          "name": "amendment_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason_code": {
+          "name": "reason_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reported_at": {
+          "name": "reported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_impediment_amendment_ix": {
+          "name": "em_impediment_amendment_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_impediment_org_fk": {
+          "name": "em_impediment_org_fk",
+          "tableFrom": "emendas_impediments",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_impediment_amendment_fk": {
+          "name": "em_impediment_amendment_fk",
+          "tableFrom": "emendas_impediments",
+          "tableTo": "emendas_amendments",
+          "columnsFrom": [
+            "municipality_id",
+            "amendment_organization_id",
+            "amendment_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_impediment_scope_uq": {
+          "name": "em_impediment_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "organization_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_impediment_fields_ck": {
+          "name": "em_impediment_fields_ck",
+          "value": "length(trim(\"emendas_impediments\".\"reason_code\")) between 1 and 500 and length(trim(\"emendas_impediments\".\"description\")) between 1 and 500 and length(trim(\"emendas_impediments\".\"status\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_memberships": {
+      "name": "emendas_memberships",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "varchar(256)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valid_from": {
+          "name": "valid_from",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valid_until": {
+          "name": "valid_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "em_membership_lookup_ix": {
+          "name": "em_membership_lookup_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_membership_user_ix": {
+          "name": "em_membership_user_ix",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "emendas_memberships_user_id_users_id_fk": {
+          "name": "emendas_memberships_user_id_users_id_fk",
+          "tableFrom": "emendas_memberships",
+          "tableTo": "users",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_membership_org_fk": {
+          "name": "em_membership_org_fk",
+          "tableFrom": "emendas_memberships",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_membership_period_uq": {
+          "name": "em_membership_period_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "organization_id",
+            "user_id",
+            "valid_from"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_membership_state_ck": {
+          "name": "em_membership_state_ck",
+          "value": "\"emendas_memberships\".\"status\" in ('active','suspended','revoked')"
+        },
+        "em_membership_dates_ck": {
+          "name": "em_membership_dates_ck",
+          "value": "\"emendas_memberships\".\"valid_until\" is null or \"emendas_memberships\".\"valid_until\" >= \"emendas_memberships\".\"valid_from\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_municipalities": {
+      "name": "emendas_municipalities",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state_code": {
+          "name": "state_code",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_code": {
+          "name": "external_code",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_mun_external_uq": {
+          "name": "em_mun_external_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "external_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_mun_name_ck": {
+          "name": "em_mun_name_ck",
+          "value": "length(trim(\"emendas_municipalities\".\"name\")) between 1 and 500"
+        },
+        "em_mun_state_ck": {
+          "name": "em_mun_state_ck",
+          "value": "\"emendas_municipalities\".\"state_code\" ~ '^[A-Z]{2}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_organizations": {
+      "name": "emendas_organizations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_code": {
+          "name": "external_code",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "emendas_organizations_municipality_id_emendas_municipalities_id_fk": {
+          "name": "emendas_organizations_municipality_id_emendas_municipalities_id_fk",
+          "tableFrom": "emendas_organizations",
+          "tableTo": "emendas_municipalities",
+          "columnsFrom": [
+            "municipality_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "em_org_scope_uq": {
+          "name": "em_org_scope_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "id"
+          ]
+        },
+        "em_org_external_uq": {
+          "name": "em_org_external_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "municipality_id",
+            "external_code"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "em_org_kind_ck": {
+          "name": "em_org_kind_ck",
+          "value": "\"emendas_organizations\".\"kind\" in ('chamber','executive','other')"
+        },
+        "em_org_name_ck": {
+          "name": "em_org_name_ck",
+          "value": "length(trim(\"emendas_organizations\".\"name\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.emendas_reassignments": {
+      "name": "emendas_reassignments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "municipality_id": {
+          "name": "municipality_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_organization_id": {
+          "name": "amendment_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amendment_id": {
+          "name": "amendment_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_allocation_organization_id": {
+          "name": "source_allocation_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_allocation_id": {
+          "name": "source_allocation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_allocation_organization_id": {
+          "name": "target_allocation_organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_allocation_id": {
+          "name": "target_allocation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amount_minor_units": {
+          "name": "amount_minor_units",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "currency": {
+          "name": "currency",
+          "type": "varchar(3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fraction_digits": {
+          "name": "fraction_digits",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "em_reassignment_source_ix": {
+          "name": "em_reassignment_source_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_allocation_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_allocation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_reassignment_owner_ix": {
+          "name": "em_reassignment_owner_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "em_reassignment_target_ix": {
+          "name": "em_reassignment_target_ix",
+          "columns": [
+            {
+              "expression": "municipality_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "target_allocation_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_organization_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "amendment_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "target_allocation_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "em_reassignment_org_fk": {
+          "name": "em_reassignment_org_fk",
+          "tableFrom": "emendas_reassignments",
+          "tableTo": "emendas_organizations",
+          "columnsFrom": [
+            "municipality_id",
+            "organization_id"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_reassignment_source_fk": {
+          "name": "em_reassignment_source_fk",
+          "tableFrom": "emendas_reassignments",
+          "tableTo": "emendas_allocations",
+          "columnsFrom": [
+            "municipality_id",
+            "source_allocation_organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "source_allocation_id",
+            "currency",
+            "fraction_digits"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "id",
+            "currency",
+            "fraction_digits"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        },
+        "em_reassignment_target_fk": {
+          "name": "em_reassignment_target_fk",
+          "tableFrom": "emendas_reassignments",
+          "tableTo": "emendas_allocations",
+          "columnsFrom": [
+            "municipality_id",
+            "target_allocation_organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "target_allocation_id",
+            "currency",
+            "fraction_digits"
+          ],
+          "columnsTo": [
+            "municipality_id",
+            "organization_id",
+            "amendment_organization_id",
+            "amendment_id",
+            "id",
+            "currency",
+            "fraction_digits"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "em_reassignment_distinct_ck": {
+          "name": "em_reassignment_distinct_ck",
+          "value": "\"emendas_reassignments\".\"source_allocation_id\" <> \"emendas_reassignments\".\"target_allocation_id\""
+        },
+        "em_reassignment_money_ck": {
+          "name": "em_reassignment_money_ck",
+          "value": "\"emendas_reassignments\".\"amount_minor_units\" between -9007199254740991 and 9007199254740991 and \"emendas_reassignments\".\"fraction_digits\" between 0 and 9 and \"emendas_reassignments\".\"currency\" ~ '^[A-Z]{3}$'"
+        },
+        "em_reassignment_status_ck": {
+          "name": "em_reassignment_status_ck",
+          "value": "length(trim(\"emendas_reassignments\".\"status\")) between 1 and 500"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
